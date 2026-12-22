@@ -108,9 +108,21 @@ app.post("/api/login", authLimit, async (req, res) => {
 });
 app.get("/api/me", (req, res) => res.json({ user: req.session.user || null }));
 app.post("/api/logout", (req, res) => {
-  req.session.destroy(() => {
-    res.clearCookie("connect.sid");
-    res.json({ ok: true });
+  req.session.destroy((err) => {
+    if (err) {
+      return res.status(500).json({
+        error: "Logout nahi ho paya."
+      });
+    }
+
+    res.clearCookie("connect.sid", {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/"
+    });
+
+    return res.json({ ok: true });
   });
 });
 app.use(express.static(path.join(__dirname, "public")));
