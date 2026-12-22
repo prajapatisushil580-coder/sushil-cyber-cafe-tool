@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sushil Cyber Cafe Tool</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f1ff;color:#241b3d}
+main{max-width:520px;margin:32px auto;padding:18px}.panel{background:#fff;border:1px solid #e4ddfa;border-radius:18px;padding:22px;box-shadow:0 8px 28px #38206a12}
+h1{font-size:24px;margin:0 0 8px;color:#5632a8}p{color:#655d73}label{display:block;margin:12px 0 5px;font-size:14px}
+input,select{width:100%;padding:12px;border:1px solid #d8d0e9;border-radius:9px;font-size:16px}
+button{padding:12px 16px;border:0;border-radius:9px;background:#653ac2;color:#fff;font-weight:bold;margin-top:14px;width:100%;font-size:16px}
+.tabs{display:flex;gap:8px}.tabs button{background:#eee8fb;color:#4d3285}.tabs button.active{background:#653ac2;color:#fff}
+.hidden{display:none}.msg{margin-top:12px;white-space:pre-wrap}
+</style></head>
+<body><main><section class="panel">
+<h1>Sushil Cyber Cafe Tool</h1><p>Apna account banayein ya login karein.</p>
+<div class="tabs"><button id="loginTab" class="active" type="button">Login</button><button id="registerTab" type="button">Registration</button></div>
+<form id="loginForm">
+<label>Email ya Mobile</label><input name="identifier" required autocomplete="username">
+<label>Password</label><input name="password" type="password" required autocomplete="current-password">
+<button>Login</button>
+</form>
+<form id="registerForm" class="hidden">
+<label>First Name</label><input name="firstName" required>
+<label>Last Name</label><input name="lastName" required>
+<label>Mobile Number</label><input name="mobile" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required>
+<label>Shop / Organization Name</label><input name="shopName" required>
+<label>Email</label><input name="email" type="email" required>
+<label>User Type</label><select name="userType"><option>Shop Owner</option><option>Retail</option><option>Public user</option></select>
+<label>Password (कम से कम 12 अक्षर)</label><input name="password" type="password" minlength="12" maxlength="72" required>
+<label>Confirm Password</label><input name="confirmPassword" type="password" minlength="12" maxlength="72" required>
+<button>Register</button>
+</form><div id="message" class="msg" role="status"></div>
+</section></main>
+<script>
+const $=id=>document.getElementById(id), login=$("loginForm"), register=$("registerForm"), msg=$("message");
+function tab(which){const isLogin=which==="login";login.classList.toggle("hidden",!isLogin);register.classList.toggle("hidden",isLogin);$("loginTab").classList.toggle("active",isLogin);$("registerTab").classList.toggle("active",!isLogin);msg.textContent=""}
+$("loginTab").onclick=()=>tab("login");$("registerTab").onclick=()=>tab("register");
+async function send(url,form){const data=Object.fromEntries(new FormData(form));const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw Error(j.error||"Something went wrong");return j}
+login.onsubmit=async e=>{e.preventDefault();try{const j=await send("/api/login",login);msg.textContent="Welcome, "+j.user.firstName+" ("+j.user.userType+")";}catch(x){msg.textContent=x.message}};
+register.onsubmit=async e=>{e.preventDefault();try{const j=await send("/api/register",register);msg.textContent="Registration successful. Welcome, "+j.user.firstName;}catch(x){msg.textContent=x.message}};
+</script></body></html>
