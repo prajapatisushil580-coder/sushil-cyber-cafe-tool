@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sushil Cyber Cafe Tool</title><style>
+:root{--p:#7044d5;--bg:#f6f3ff;--ink:#24183e}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:var(--bg);color:var(--ink)}
+.wrap{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}.hero{background:linear-gradient(145deg,#291052,#7044d5 65%,#9877ed);color:white;padding:55px;display:flex;flex-direction:column;justify-content:space-between}
+.brand{font-weight:850}.hero h1{font-size:clamp(34px,4vw,56px);line-height:1.1}.hero p{max-width:460px;line-height:1.7;color:#e7ddff}
+.panel{display:grid;place-items:center;padding:24px}.card{background:white;border:1px solid #eee8ff;border-radius:22px;padding:28px;width:min(100%,480px);box-shadow:0 18px 55px #40217a14}
+h2{margin:0 0 6px}.muted{color:#776d8e;font-size:14px;margin:0 0 20px}.tabs{display:flex;background:#f1edfb;padding:5px;border-radius:12px;margin-bottom:20px}.tabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:9px;font-weight:700;color:#65577d}.tabs .active{background:white;color:#4a269d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.full{grid-column:1/-1}label{font-size:13px;font-weight:700}input,select{padding:12px;border:1px solid #e2dced;border-radius:10px;font:inherit;width:100%}input:focus,select:focus{outline:2px solid #c7b5ff;border-color:var(--p)}
+.primary{border:0;border-radius:11px;background:linear-gradient(100deg,#6d42d8,#9069eb);color:white;font-weight:800;padding:13px;width:100%;margin-top:17px;cursor:pointer}
+.hidden{display:none}.msg{display:none;margin-top:13px;padding:11px;border-radius:9px;background:#f0ebff;color:#4a2b99;font-size:13px}.welcome{display:none}.hint{font-size:12px;line-height:1.5;color:#827891;margin-top:14px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}.hero{padding:25px;gap:22px}.hero h1{font-size:34px}.panel{padding:16px}.card{padding:22px}}@media(max-width:420px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style></head><body><div class="wrap">
+<section class="hero"><div class="brand">✦ SUSHIL CYBER CAFE TOOL</div><div><h1>Kaam ko banayein<br>aur bhi aasaan.</h1><p>Photo, PDF, documents aur cyber cafe ke roz ke kaam — ek hi jagah.</p></div><small>Aapke cyber cafe ka digital workspace</small></section>
+<main class="panel"><section class="card">
+<div id="authArea"><h2 id="heading">Welcome back</h2><p class="muted" id="sub">Apne account mein login karein.</p>
+<div class="tabs"><button id="lt" class="active" type="button" onclick="show('login')">Login</button><button id="rt" type="button" onclick="show('register')">Registration</button></div>
+<form id="loginForm"><div class="grid"><div class="field full"><label>Email ID ya Mobile Number</label><input name="identifier" required autocomplete="username" placeholder="Email ya mobile"></div><div class="field full"><label>Password</label><input name="password" type="password" required autocomplete="current-password" placeholder="Password"></div></div><button class="primary">Login karein →</button></form>
+<form id="registerForm" class="hidden"><div class="grid">
+<div class="field"><label>First Name</label><input name="firstName" required autocomplete="given-name"></div><div class="field"><label>Last Name</label><input name="lastName" required autocomplete="family-name"></div>
+<div class="field full"><label>Mobile Number</label><input name="mobile" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></div>
+<div class="field full"><label>Shop Name</label><input name="shopName" required></div>
+<div class="field full"><label>Email ID</label><input name="email" type="email" required autocomplete="email"></div>
+<div class="field full"><label>User Type</label><select name="userType" required><option value="">Chunein</option><option>Shop Owner</option><option>Retail</option><option>Public user</option></select></div>
+<div class="field"><label>Create Password</label><input name="password" type="password" minlength="8" maxlength="72" required autocomplete="new-password"></div>
+<div class="field"><label>Confirm Password</label><input name="confirmPassword" type="password" minlength="8" maxlength="72" required autocomplete="new-password"></div>
+</div><button class="primary">Account banayein →</button></form><div id="msg" class="msg" role="status"></div>
+<p class="hint">Password encrypted hash ke roop mein store hota hai. Apna password/OTP kisi ke saath share na karein. Sirf zaroori information hi dein.</p></div>
+<div id="welcome" class="welcome"><h2>Namaste! 👋</h2><p class="muted" id="userLine"></p><button class="primary" id="logout">Logout</button></div>
+</section></main></div>
+<script>
+const $=id=>document.getElementById(id);
+function message(t){$('msg').textContent=t;$('msg').style.display='block'}
+function show(which){let r=which==='register';$('loginForm').classList.toggle('hidden',r);$('registerForm').classList.toggle('hidden',!r);$('lt').classList.toggle('active',!r);$('rt').classList.toggle('active',r);$('heading').textContent=r?'Create your account':'Welcome back';$('sub').textContent=r?'Apni details bhar kar registration karein.':'Apne account mein login karein.';$('msg').style.display='none'}
+async function api(url,data){let res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(data)});let body=await res.json().catch(()=>({error:'Server response samajh nahi aaya.'}));if(!res.ok)throw new Error(body.error||'Request fail hua.');return body}
+function enter(user){$('authArea').style.display='none';$('welcome').style.display='block';$('userLine').textContent=`${user.firstName} ${user.lastName} · ${user.shopName} · ${user.userType}`}
+$('registerForm').addEventListener('submit',async e=>{e.preventDefault();let f=new FormData(e.target),d=Object.fromEntries(f.entries());if(d.password!==d.confirmPassword)return message('Dono password ek jaise hone chahiye.');delete d.confirmPassword;try{let x=await api('/api/register',d);enter(x.user)}catch(err){message(err.message)}});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();let f=new FormData(e.target);try{let x=await api('/api/login',Object.fromEntries(f.entries()));enter(x.user)}catch(err){message(err.message)}});
+$('logout').addEventListener('click',async()=>{try{await api('/api/logout',{});location.reload()}catch(e){alert(e.message)}});
+(async()=>{try{let r=await fetch('/api/me',{credentials:'same-origin'});if(r.ok){let x=await r.json();enter(x.user)}}catch(e){}})();
+</script></body></html>
