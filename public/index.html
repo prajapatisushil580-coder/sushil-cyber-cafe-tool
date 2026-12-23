@@ -3,369 +3,477 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SUSHIL CYBER CAFE TOOL</title>
-
-<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f6ff;color:#202044}
-header{background:#171743;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:48px;height:48px;object-fit:contain;background:white;border-radius:8px}
-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-nav a{color:white;text-decoration:none}
-button{border:0;border-radius:7px;padding:11px 15px;background:#6554df;color:white;cursor:pointer;font-weight:bold;margin:3px}
-button:hover{opacity:.85}
-.outline{background:white;color:#27205f}
-.hero{padding:55px 15px;text-align:center;background:linear-gradient(135deg,#211b62,#6554df);color:white}
-.section{padding:35px 15px;text-align:center}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
-.service,.auth-box,.dashboard-content{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 15px #0001}
-.auth-box{display:none;max-width:450px;margin:25px auto}
-input,select,textarea{width:100%;padding:11px;margin:7px 0 14px;border:1px solid #ccc;border-radius:6px;font:inherit}
-textarea{min-height:100px}
-label{font-weight:bold;font-size:14px}
-#dashboard{display:none;padding:15px}
-.dashboard-layout{display:flex;gap:15px;align-items:flex-start}
-.sidebar{width:225px;min-width:225px;background:#172554;padding:12px;border-radius:12px;display:flex;flex-direction:column}
-.sidebar h2{color:#facc15;text-align:center}
-.sidebar button{background:transparent;color:white;border:1px solid #475569;text-align:left;width:100%}
-.dashboard-content{flex:1;min-width:0;min-height:400px}
-.tool-button{display:block;width:100%;max-width:420px;margin:10px auto;background:#172554}
-.tool-panel{background:#f4f5ff;border:1px solid #ddd;border-radius:10px;padding:16px;margin-top:18px}
-.result{padding:12px;background:#e9f7ed;border-radius:7px;margin:10px 0;white-space:pre-wrap}
-.certificate{display:none;background:#fffdf5;border:5px double #b99b55;padding:25px;margin:20px auto;max-width:650px;text-align:center}
-footer{background:#171743;color:white;text-align:center;padding:20px}
-.small{font-size:13px;color:#666}
-@media(max-width:700px){.dashboard-layout{flex-direction:column}.sidebar{width:100%;min-width:0}.dashboard-content{width:100%}}
-@media print{header,nav,.sidebar,footer,.no-print{display:none!important}body{background:white}#dashboard{padding:0}.dashboard-content{box-shadow:none}}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#102b50;color:white;padding:18px;text-align:center}
+header img{width:75px;height:75px;object-fit:contain}
+header h1{font-size:23px;margin:8px 0}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;background:#174477;padding:12px}
+button{border:0;border-radius:7px;padding:11px 17px;background:#1769aa;color:white;cursor:pointer;font-weight:bold}
+button:hover{background:#0d4779}
+nav button{background:white;color:#174477}
+.container{max-width:1000px;margin:22px auto;padding:15px}
+.panel{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 10px #0001;margin-bottom:18px}
+.hidden{display:none!important}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccd5e0;border-radius:7px;font-size:16px}
+label{font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.tile{background:#e8f2ff;border-radius:10px;padding:20px;text-align:center;cursor:pointer;font-weight:bold}
+.tile:hover{background:#d2e7ff}
+.message{padding:10px;border-radius:7px;margin:10px 0}
+.error{background:#fee2e2;color:#991b1b}
+.success{background:#dcfce7;color:#166534}
+footer{text-align:center;padding:25px;background:#102b50;color:white;margin-top:35px}
 </style>
 </head>
 <body>
 
 <header>
- <div class="brand">
-  <img src="/sushil-cyber-cafe-logo.png" class="logo" alt="Logo">
-  <h3>SUSHIL CYBER CAFE TOOL</h3>
- </div>
- <nav>
-  <a href="#home">Home</a>
-  <a href="#services">Services</a>
-  <button onclick="showAuth('login')">Login</button>
-  <button class="outline" onclick="showAuth('register')">Register</button>
- </nav>
+<img src="/sushil-cyber-cafe-logo.png" alt="Sushil Cyber Cafe Logo">
+<h1>SUSHIL CYBER CAFE TOOL</h1>
+<p>आपकी डिजिटल सेवाओं का एक ही स्थान</p>
 </header>
 
-<div id="publicPage">
- <section class="hero" id="home">
-  <h1>NAMASTE</h1>
-  <h2>Welcome to Sushil Cyber Cafe Tool</h2>
-  <p>Aapki Digital Services ka ek saral platform.</p>
-  <button onclick="showAuth('register')">Get Started</button>
-  <button class="outline" onclick="showAuth('login')">Login</button>
- </section>
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('login')">Login</button>
+<button onclick="showPage('register')">Register</button>
+<button onclick="showPage('tools')">All Tools</button>
+</nav>
 
- <section class="section" id="services">
-  <h2>Our Services</h2>
-  <div class="services">
-   <div class="service">🖨️<h3>Print</h3></div>
-   <div class="service">📄<h3>PDF Tools</h3></div>
-   <div class="service">📸<h3>Photo Tools</h3></div>
-   <div class="service">🪪<h3>ID Card Tools</h3></div>
-   <div class="service">⌨️<h3>Typing Tools</h3></div>
-   <div class="service">🧮<h3>Calculators</h3></div>
-  </div>
- </section>
+<main class="container">
 
- <section class="section">
-  <h2>About Us</h2>
-  <p>Sushil Cyber Cafe Tool ek digital service platform hai.</p>
- </section>
+<section id="home" class="panel">
+<h2>Welcome to Sushil Cyber Cafe Tool</h2>
+<p>यहाँ आपको PDF, Photo, Typing, Calculator और Cyber Cafe के उपयोगी टूल मिलेंगे।</p>
+<button onclick="showPage('login')">Login करें</button>
+<button onclick="showPage('register')">नया अकाउंट बनाएँ</button>
+</section>
 
- <div class="auth-box" id="authBox">
-  <div id="message" class="result"></div>
-  <button onclick="showAuth('login')">Login</button>
-  <button onclick="showAuth('register')">Register</button>
+<section id="login" class="panel hidden">
+<h2>Login</h2>
+<div id="loginMessage"></div>
+<form id="loginForm">
+<label>Email या Mobile Number</label>
+<input id="loginIdentifier" required autocomplete="username">
+<label>Password</label>
+<input id="loginPassword" type="password" required autocomplete="current-password">
+<button type="submit" id="loginButton">Login करें</button>
+</form>
+<p>अकाउंट नहीं है? <a href="#" onclick="showPage('register')">Register करें</a></p>
+</section>
 
-  <form id="loginForm">
-   <h2>Login</h2>
-   <label>Mobile / Email</label>
-   <input name="identifier" required>
-   <label>Password</label>
-   <input name="password" type="password" required>
-   <button type="submit">Login Now</button>
-  </form>
+<section id="register" class="panel hidden">
+<h2>नया अकाउंट बनाएँ</h2>
+<div id="registerMessage"></div>
+<form id="registerForm">
+<label>First Name</label>
+<input id="firstName" required maxlength="50">
+<label>Last Name</label>
+<input id="lastName" required maxlength="50">
+<label>Mobile Number</label>
+<input id="mobile" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required>
+<label>Shop Name (यदि लागू हो)</label>
+<input id="shopName" maxlength="100">
+<label>Email</label>
+<input id="email" type="email" required>
+<label>User Type</label>
+<select id="userType" required>
+<option value="Shop Owner">Shop Owner</option>
+<option value="Retail">Retail</option>
+<option value="Public user">Public user</option>
+</select>
+<label>Password (कम से कम 6 अक्षर)</label>
+<input id="registerPassword" type="password" minlength="6" maxlength="72" required>
+<label>Confirm Password</label>
+<input id="confirmPassword" type="password" minlength="6" maxlength="72" required>
+<button type="submit" id="registerButton">Register करें</button>
+</form>
+</section>
 
-  <form id="registerForm" style="display:none">
-   <h2>Create Account</h2>
-   <label>First Name</label><input name="firstName" required>
-   <label>Last Name</label><input name="lastName" required>
-   <label>Mobile Number</label>
-   <input name="mobile" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" required>
-   <label>Shop Name</label><input name="shopName">
-   <label>Email</label><input name="email" type="email">
-   <label>Account Type</label>
-   <select name="userType">
-    <option>Public user</option>
-    <option>Shop Owner</option>
-    <option>Retail</option>
-   </select>
-   <label>Password</label><input name="password" type="password" minlength="6" maxlength="72" required>
-   <label>Confirm Password</label><input name="confirmPassword" type="password" minlength="6" maxlength="72" required>
-   <button type="submit">Create Account</button>
-  </form>
-  <button class="outline" onclick="closeAuth()">Back to Home</button>
- </div>
-</div>
+<section id="dashboard" class="panel hidden">
+<h2>Dashboard</h2>
+<p id="welcomeUser"></p>
+<button onclick="showPage('tools')">All Tools</button>
+<button onclick="showPage('profile')">My Profile</button>
+<button onclick="logout()">Logout</button>
+</section>
 
-<div id="dashboard">
- <div class="dashboard-layout">
-  <aside class="sidebar">
-   <h2>SCCT MENU</h2>
-   <button onclick="showSection('home')">🏠 Dashboard</button>
-   <button onclick="showSection('tools')">🧰 All Tools</button>
-   <button onclick="showSection('profile')">👤 My Profile</button>
-   <button onclick="showSection('certificate')">🏆 Certificate</button>
-   <button onclick="showSection('pdf')">📄 PDF Tools</button>
-   <button onclick="showSection('photo')">📸 Photo Tools</button>
-   <button onclick="showSection('id')">🪪 ID Card Tools</button>
-   <button onclick="showSection('typing')">⌨️ Typing Tools</button>
-   <button onclick="showSection('calculator')">🧮 Calculator</button>
-   <button onclick="showSection('cyber')">💻 Cyber Cafe</button>
-   <button onclick="showSection('print')">🖨️ Print Services</button>
-   <button onclick="showSection('forms')">📝 Online Forms</button>
-   <button onclick="logout()">🚪 Logout</button>
-  </aside>
-  <main class="dashboard-content" id="content"></main>
- </div>
+<section id="profile" class="panel hidden">
+<h2>My Profile</h2>
+<div id="profileDetails"></div>
+<button onclick="showPage('dashboard')">Dashboard</button>
+</section>
 
- <div class="certificate" id="certificateBox">
-  <img src="/sushil-cyber-cafe-logo.png" width="100" alt="Logo">
-  <h2>SUSHIL CYBER CAFE TOOL</h2>
-  <h1>CERTIFICATE OF REGISTRATION</h1>
-  <p>This certificate is presented to</p>
-  <h2 id="certificateName"></h2>
-  <p id="certificateType"></p>
-  <p id="certificateDate"></p>
-  <p id="certificateId"></p>
-  <p>Platform Registration Certificate</p>
-  <p>Not a government certificate.</p>
-  <button class="no-print" onclick="window.print()">Print / Save PDF</button>
-  <button class="no-print" onclick="showSection('home')">Back</button>
- </div>
-</div>
+<section id="tools" class="panel hidden">
+<h2>All Tools</h2>
+<div class="grid" id="toolCategories"></div>
+</section>
 
-<footer>© 2026 SUSHIL CYBER CAFE TOOL | All Rights Reserved</footer>
+<section id="toolArea" class="panel hidden">
+<h2 id="toolTitle">Tool</h2>
+<div id="toolContent"></div>
+<button onclick="showPage('tools')">वापस जाएँ</button>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 SUSHIL CYBER CAFE TOOL</p>
+<p>यह एक स्वतंत्र डिजिटल सेवा प्लेटफॉर्म है।</p>
+</footer>
 
 <script>
-const $=id=>document.getElementById(id);
-let currentUser=null;
-let pdfFile=null;
-let photoImage=null;
 
-const categories={
- tools:["PDF Tools","Photo Tools","ID Card Tools","Typing Tools","Calculator Tools","Cyber Cafe Tools"],
- pdf:["Merge PDF","Split PDF","Image to PDF","PDF to JPG","PDF Viewer","PDF Rotate","PDF Page Reorder","Add Watermark","Add Page Number","PDF Compressor","PDF to Word","PDF Protect"],
- photo:["Photo Resize","Photo Compress","Photo Crop","Photo Format Converter","Passport Photo","Multiple Photo Print","Background Remove"],
- id:["ID Card Print Layout","Photo Resize for ID"],
- typing:["English Typing","Word Counter","Unicode Converter","Typing Practice"],
- calculator:["Age Calculator","GST Calculator","Percentage Calculator","EMI Calculator","Date Calculator","Invoice Calculator"],
- cyber:["Print Billing","Receipt Generator","Token Generator","Daily Income Report","Customer Records","Transaction History"],
- print:["Document Print","Photo Print","Multiple Page Print"],
- forms:["Online Form Assistance","Document Checklist"]
+const pages = ["home","login","register","dashboard","profile","tools","toolArea"];
+
+let currentUser = null;
+
+function showPage(page) {
+  pages.forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+
+  document.getElementById(page).classList.remove("hidden");
+
+  if(page === "dashboard") {
+    if(!currentUser) return showPage("login");
+    document.getElementById("welcomeUser").textContent =
+      "स्वागत है, " + currentUser.firstName;
+  }
+
+  if(page === "profile") {
+    if(!currentUser) return showPage("login");
+    document.getElementById("profileDetails").innerHTML =
+      "<p><b>नाम:</b> " +
+      escapeHTML(currentUser.firstName) + " " +
+      escapeHTML(currentUser.lastName) +
+      "</p><p><b>User Type:</b> " +
+      escapeHTML(currentUser.userType) + "</p>";
+  }
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function showMessage(id,message,type) {
+  const box = document.getElementById(id);
+  box.className = "message " + type;
+  box.textContent = message;
+}
+
+async function checkLogin() {
+  try {
+    const response = await fetch("/api/me", {
+      credentials:"same-origin"
+    });
+    if(!response.ok) return;
+    const data = await response.json();
+    currentUser = data.user || null;
+  } catch(error) {
+    console.error("Session check error:",error);
+  }
+}
+
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  button.textContent = "Loading...";
+
+  try {
+    const response = await fetch("/api/login", {
+      method:"POST",
+      credentials:"same-origin",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        identifier:document.getElementById("loginIdentifier").value.trim(),
+        password:document.getElementById("loginPassword").value
+      })
+    });
+
+    const data = await response.json();
+
+    if(!response.ok || !data.ok) {
+      showMessage("loginMessage",data.message || "Login असफल हुआ।","error");
+      return;
+    }
+
+    currentUser = data.user;
+    showMessage("loginMessage","Login सफल हुआ!","success");
+    showPage("dashboard");
+
+  } catch(error) {
+    console.error("Login error:",error);
+    showMessage("loginMessage","Server से संपर्क नहीं हो पाया। दोबारा कोशिश करें।","error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Login करें";
+  }
+});
+
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const password = document.getElementById("registerPassword").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+
+  if(password !== confirmPassword) {
+    showMessage("registerMessage","दोनों Password एक जैसे नहीं हैं।","error");
+    return;
+  }
+
+  const button = document.getElementById("registerButton");
+  button.disabled = true;
+  button.textContent = "Register हो रहा है...";
+
+  try {
+    const response = await fetch("/api/register", {
+      method:"POST",
+      credentials:"same-origin",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        firstName:document.getElementById("firstName").value.trim(),
+        lastName:document.getElementById("lastName").value.trim(),
+        mobile:document.getElementById("mobile").value.trim(),
+        shopName:document.getElementById("shopName").value.trim(),
+        email:document.getElementById("email").value.trim(),
+        userType:document.getElementById("userType").value,
+        password:password,
+        confirmPassword:confirmPassword
+      })
+    });
+
+    const data = await response.json();
+
+    if(!response.ok || !data.ok) {
+      showMessage("registerMessage",data.message || "Registration असफल हुआ।","error");
+      return;
+    }
+
+    showMessage("registerMessage","Registration सफल! अब Login करें।","success");
+    document.getElementById("registerForm").reset();
+    showPage("login");
+
+  } catch(error) {
+    console.error("Register error:",error);
+    showMessage("registerMessage","Server से संपर्क नहीं हो पाया।","error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Register करें";
+  }
+});
+
+async function logout() {
+  try {
+    await fetch("/api/logout", {
+      method:"POST",
+      credentials:"same-origin"
+    });
+  } catch(error) {
+    console.error("Logout error:",error);
+  }
+
+  currentUser = null;
+  showPage("home");
+}
+
+const categories = [
+  "PDF Tools",
+  "Photo Tools",
+  "ID Card Tools",
+  "Typing Tools",
+  "Calculator Tools",
+  "Cyber Cafe Tools",
+  "Print Tools",
+  "Forms Tools"
+];
+
+document.getElementById("toolCategories").innerHTML =
+  categories.map(name =>
+    `<div class="tile" onclick="openCategory('${name}')">${escapeHTML(name)}</div>`
+  ).join("");
+
+function openCategory(name) {
+  document.getElementById("toolTitle").textContent = name;
+  document.getElementById("toolContent").textContent =
+    name + " के टूल अगले भाग में जोड़े जाएँगे।";
+  showPage("toolArea");
+}
+
+checkLogin().then(() => {
+  if(currentUser) showPage("dashboard");
+  else showPage("home");
+});
+const toolList = {
+  "PDF Tools": [
+    "Merge PDF","Split PDF","Image to PDF","PDF Viewer",
+    "PDF to JPG","Rotate PDF","Add Watermark","Add Page Number"
+  ],
+  "Photo Tools": [
+    "Photo Resize","Photo Compress","Photo Crop",
+    "Photo Format Converter","Passport Photo"
+  ],
+  "ID Card Tools": [
+    "ID Card Print Layout","ID Photo Resize"
+  ],
+  "Typing Tools": [
+    "English Typing","Word Counter","Typing Practice"
+  ],
+  "Calculator Tools": [
+    "Age Calculator","GST Calculator","Percentage Calculator",
+    "EMI Calculator","Date Calculator"
+  ],
+  "Cyber Cafe Tools": [
+    "Receipt Generator","Token Generator","Daily Income Report"
+  ],
+  "Print Tools": [
+    "Document Print","Photo Print","Multiple Page Print"
+  ],
+  "Forms Tools": [
+    "Document Checklist","Online Form Assistance"
+  ]
 };
 
-function showAuth(type){
- $("authBox").style.display="block";
- $("loginForm").style.display=type==="login"?"block":"none";
- $("registerForm").style.display=type==="register"?"block":"none";
- $("message").textContent="";
- $("authBox").scrollIntoView({behavior:"smooth"});
+function openCategory(name) {
+  document.getElementById("toolTitle").textContent = name;
+
+  const tools = toolList[name] || [];
+
+  document.getElementById("toolContent").innerHTML =
+    '<div class="grid">' +
+    tools.map(tool =>
+      `<div class="tile" onclick="openTool('${tool}')">${escapeHTML(tool)}</div>`
+    ).join("") +
+    '</div>';
+
+  showPage("toolArea");
 }
-function closeAuth(){$("authBox").style.display="none"}
-async function send(url,data){
- const r=await fetch(url,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
- const j=await r.json();
- if(!r.ok||!j.ok)throw Error(j.message||"Request failed");
- return j;
+
+function openTool(name) {
+  const area = document.getElementById("toolContent");
+  document.getElementById("toolTitle").textContent = name;
+
+  if(name === "Word Counter") {
+    area.innerHTML = `
+      <textarea id="wordText" placeholder="यहाँ लिखें..." oninput="countWords()"></textarea>
+      <h3 id="wordResult">Words: 0 | Characters: 0</h3>`;
+  }
+  else if(name === "Percentage Calculator") {
+    area.innerHTML = `
+      <label>कुल संख्या</label>
+      <input id="totalNumber" type="number">
+      <label>प्रतिशत</label>
+      <input id="percentNumber" type="number">
+      <button onclick="calculatePercentage()">Calculate</button>
+      <h3 id="calcResult"></h3>`;
+  }
+  else if(name === "GST Calculator") {
+    area.innerHTML = `
+      <label>राशि</label>
+      <input id="gstAmount" type="number">
+      <label>GST प्रतिशत</label>
+      <input id="gstRate" type="number" value="18">
+      <button onclick="calculateGST()">Calculate</button>
+      <h3 id="calcResult"></h3>`;
+  }
+  else if(name === "Age Calculator") {
+    area.innerHTML = `
+      <label>जन्म तारीख</label>
+      <input id="birthDate" type="date">
+      <button onclick="calculateAge()">Calculate Age</button>
+      <h3 id="calcResult"></h3>`;
+  }
+  else if(name === "Typing Practice") {
+    area.innerHTML = `
+      <h3>भारत मेरा देश है।</h3>
+      <textarea id="typingInput" placeholder="ऊपर दिया वाक्य टाइप करें"></textarea>
+      <p>अभ्यास जारी रखें!</p>`;
+  }
+  else {
+    area.innerHTML = `
+      <h3>${escapeHTML(name)}</h3>
+      <p>यह टूल अभी तैयार नहीं है। इसे अगले अपडेट में बनाया जाएगा।</p>`;
+  }
+
+  showPage("toolArea");
 }
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();$("message").textContent="Please wait...";
- try{
-  const j=await send("/api/login",Object.fromEntries(new FormData(e.target)));
-  enter(j.user);
- }catch(err){$("message").textContent=err.message}
-});
-$("registerForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const d=Object.fromEntries(new FormData(e.target));
- if(d.password!==d.confirmPassword){$("message").textContent="Password match nahi hua";return}
- try{
-  await send("/api/register",d);
-  e.target.reset();showAuth("login");$("message").textContent="Registration successful. Login karein.";
- }catch(err){$("message").textContent=err.message}
-});
-function enter(user){
- currentUser=user;
- $("publicPage").style.display="none";
- $("dashboard").style.display="block";
- showSection("home");
+
+function countWords() {
+  const text = document.getElementById("wordText").value;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  document.getElementById("wordResult").textContent =
+    "Words: " + words + " | Characters: " + text.length;
 }
-async function logout(){
- try{await send("/api/logout",{});currentUser=null;$("dashboard").style.display="none";$("publicPage").style.display="block";closeAuth()}
- catch(e){alert(e.message)}
+
+function calculatePercentage() {
+  const total = Number(document.getElementById("totalNumber").value);
+  const percent = Number(document.getElementById("percentNumber").value);
+
+  if(!Number.isFinite(total) || !Number.isFinite(percent) ||
+     document.getElementById("totalNumber").value === "" ||
+     document.getElementById("percentNumber").value === "") {
+    return document.getElementById("calcResult").textContent =
+      "सही संख्या भरें।";
+  }
+
+  document.getElementById("calcResult").textContent =
+    "उत्तर: " + (total * percent / 100);
 }
-async function checkSession(){
- try{const r=await fetch("/api/me",{credentials:"same-origin",cache:"no-store"});const j=await r.json();if(j.user)enter(j.user)}catch(e){}
+
+function calculateGST() {
+  const amount = Number(document.getElementById("gstAmount").value);
+  const rate = Number(document.getElementById("gstRate").value);
+
+  if(document.getElementById("gstAmount").value === "" ||
+     !Number.isFinite(amount) || !Number.isFinite(rate) ||
+     amount < 0 || rate < 0) {
+    return document.getElementById("calcResult").textContent =
+      "सही राशि और GST प्रतिशत भरें।";
+  }
+
+  const gst = amount * rate / 100;
+  document.getElementById("calcResult").textContent =
+    "GST: ₹" + gst.toFixed(2) +
+    " | कुल राशि: ₹" + (amount + gst).toFixed(2);
 }
-function showSection(s){
- $("certificateBox").style.display="none";
- $("content").style.display="block";
- const c=$("content");
- if(s==="home"){
-  c.innerHTML="<h2>Welcome to Dashboard</h2><h3>Namaste "+escapeHTML(currentUser?.firstName||"User")+"</h3><p>Account Type: "+escapeHTML(currentUser?.userType||"User")+"</p><p>Apna tool chuniyega.</p>";
-  return;
- }
- if(s==="profile"){
-  c.innerHTML="<h2>My Profile</h2><p>Name: "+escapeHTML((currentUser?.firstName||"")+" "+(currentUser?.lastName||""))+"</p><p>Account Type: "+escapeHTML(currentUser?.userType||"User")+"</p>";
-  return;
- }
- if(s==="certificate"){showCertificate();return}
- const items=categories[s]||[];
- c.innerHTML="<h2>"+escapeHTML(s.toUpperCase())+"</h2>";
- items.forEach(item=>{
-  const b=document.createElement("button");b.className="tool-button";b.textContent=item;
-  b.onclick=()=>openTool(item);c.appendChild(b);
- });
+
+function calculateAge() {
+  const value = document.getElementById("birthDate").value;
+  const result = document.getElementById("calcResult");
+
+  if(!value) {
+    result.textContent = "जन्म तारीख चुनें।";
+    return;
+  }
+
+  const birth = new Date(value + "T00:00:00");
+  const today = new Date();
+
+  if(birth > today) {
+    result.textContent = "भविष्य की तारीख सही नहीं है।";
+    return;
+  }
+
+  let years = today.getFullYear() - birth.getFullYear();
+  let months = today.getMonth() - birth.getMonth();
+
+  if(today.getDate() < birth.getDate()) months--;
+  if(months < 0) {
+    years--;
+    months += 12;
+  }
+
+  result.textContent = "उम्र: " + years + " साल और " + months + " महीने";
 }
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showCertificate(){
- $("content").style.display="none";
- $("certificateBox").style.display="block";
- $("certificateName").textContent=(currentUser?.firstName||"")+" "+(currentUser?.lastName||"");
- $("certificateType").textContent="Account Type: "+(currentUser?.userType||"User");
- $("certificateDate").textContent="Date: "+new Date().toLocaleDateString("en-IN");
- $("certificateId").textContent="Registration ID: SCCT-"+(currentUser?.id||"USER");
-}
-function panel(title,html){
- $("content").innerHTML="<h2>"+escapeHTML(title)+"</h2><div class='tool-panel'>"+html+"</div><div id='toolResult'></div>";
-}
-function result(s){$("toolResult").innerHTML="<div class='result'>"+escapeHTML(s)+"</div>"}
-function downloadBlob(blob,name){
- const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
-}
-function fileInput(multiple=false,accept=".pdf"){
- return `<label>File select karein</label><input id="files" type="file" accept="${accept}" ${multiple?"multiple":""}>`;
-}
-function openTool(name){
- switch(name){
- case "Merge PDF":return mergeUI();
- case "Split PDF":return splitUI();
- case "Image to PDF":return imagePDFUI();
- case "PDF Viewer":return viewerUI();
- case "PDF to JPG":return jpgUI();
- case "PDF Rotate":return rotateUI();
- case "PDF Page Reorder":return reorderUI();
- case "Add Watermark":return watermarkUI();
- case "Add Page Number":return pageNumberUI();
- case "PDF Compressor":return panel(name,"<p>Advanced compression engine abhi available nahi hai. Basic PDF file ko dobara save karna compression ki guarantee nahi deta.</p>");
- case "PDF to Word":return panel(name,"<p>PDF to Word ke liye OCR/document conversion engine chahiye. Yeh feature abhi available nahi hai.</p>");
- case "PDF Protect":return panel(name,"<p>PDF password encryption ke liye alag encryption library ki zarurat hai. Is button se file ko protected batakar download nahi kiya jayega.</p>");
- case "Photo Resize":case "Photo Compress":case "Photo Crop":case "Photo Format Converter":return photoUI(name);
- case "Passport Photo":case "Multiple Photo Print":return printPhotoUI(name);
- case "Background Remove":return panel(name,"<p>Background removal ke liye AI image processing service chahiye. Yeh feature abhi available nahi hai.</p>");
- case "ID Card Print Layout":return idUI();
- case "Photo Resize for ID":return photoUI("Photo Resize");
- case "English Typing":return typingUI();
- case "Word Counter":return wordUI();
- case "Unicode Converter":return unicodeUI();
- case "Typing Practice":return practiceUI();
- case "Age Calculator":return ageUI();
- case "GST Calculator":return gstUI();
- case "Percentage Calculator":return percentUI();
- case "EMI Calculator":return emiUI();
- case "Date Calculator":return dateUI();
- case "Invoice Calculator":return invoiceUI();
- case "Print Billing":case "Receipt Generator":return billingUI(name);
- case "Token Generator":return tokenUI();
- case "Daily Income Report":case "Transaction History":return historyUI();
- case "Customer Records":return panel(name,"<p>Customer records ke liye real customer ki sensitive personal information store na karein. Is demo mein sirf local browser data use karein.</p>");
- case "Document Print":return panel(name,fileInput(false,"*")+"<button onclick='printSelectedFile()'>Open / Print File</button>");
- case "Photo Print":return printPhotoUI(name);
- case "Multiple Page Print":return panel(name,fileInput(false,"*")+"<button onclick='printSelectedFile()'>Open File</button>");
- case "Online Form Assistance":case "Document Checklist":return panel(name,"<p>Official form bharne se pehle official website verify karein. Password, OTP ya identity document kisi unknown site par share na karein.</p>");
- default:return panel(name,"<p>Yeh tool abhi available nahi hai.</p>");
- }
-}
-function pdfLib(){if(!window.PDFLib)throw Error("PDF library load nahi hui. Internet connection check karein.");return PDFLib}
-function mergeUI(){panel("Merge PDF",fileInput(true)+`<button onclick="mergePDF()">Merge and Download</button><p class="small">Ek se zyada PDF select karein.</p>`)}
-async function mergePDF(){
- try{
- const files=[...$("files").files];if(files.length<2)throw Error("Kam se kam 2 PDF select karein.");
- const {PDFDocument}=pdfLib();const out=await PDFDocument.create();
- for(const f of files){const doc=await PDFDocument.load(await f.arrayBuffer());const pages=await out.copyPages(doc,doc.getPageIndices());pages.forEach(p=>out.addPage(p))}
- downloadBlob(new Blob([await out.save()],{type:"application/pdf"}),"merged.pdf");result("PDF merge ho gayi.");
- }catch(e){result(e.message)}
-}
-function splitUI(){panel("Split PDF",fileInput(false)+`<label>Page number (jaise 1,3,5)</label><input id="pageNums" placeholder="1,3"><button onclick="splitPDF()">Selected Pages Download</button>`)}
-async function splitPDF(){
- try{
- const f=$("files").files[0];if(!f)throw Error("PDF select karein.");
- const {PDFDocument}=pdfLib(),src=await PDFDocument.load(await f.arrayBuffer()),out=await PDFDocument.create();
- const nums=$("pageNums").value.split(",").map(x=>Number(x.trim())-1);
- if(!nums.length||nums.some(n=>!Number.isInteger(n)||n<0||n>=src.getPageCount()))throw Error("Page numbers sahi daalein.");
- const pages=await out.copyPages(src,nums);pages.forEach(p=>out.addPage(p));
- downloadBlob(new Blob([await out.save()],{type:"application/pdf"}),"split-pages.pdf");result("Selected pages download ho gaye.");
- }catch(e){result(e.message)}
-}
-function imagePDFUI(){panel("Image to PDF",fileInput(true,"image/*")+`<button onclick="imagesToPDF()">Create PDF</button>`)}
-async function imagesToPDF(){
- try{
- const fs=[...$("files").files];if(!fs.length)throw Error("Images select karein.");
- const {PDFDocument}=pdfLib(),doc=await PDFDocument.create();
- for(const f of fs){
- const bytes=await f.arrayBuffer();let img;
- if(f.type==="image/png")img=await doc.embedPng(bytes);
- else if(f.type==="image/jpeg")img=await doc.embedJpg(bytes);
- else throw Error("Sirf JPG aur PNG images supported hain.");
- const page=doc.addPage([img.width,img.height]);page.drawImage(img,{x:0,y:0,width:img.width,height:img.height});
- }
- downloadBlob(new Blob([await doc.save()],{type:"application/pdf"}),"images.pdf");result("PDF ban gayi.");
- }catch(e){result(e.message)}
-}
-function viewerUI(){panel("PDF Viewer",fileInput(false)+`<button onclick="viewPDF()">View PDF</button><div id="pdfView"></div>`)}
-async function viewPDF(){
- const f=$("files").files[0];if(!f)return result("PDF select karein.");
- $("pdfView").innerHTML="";const url=URL.createObjectURL(f);const frame=document.createElement("iframe");frame.src=url;frame.style="width:100%;height:600px;border:1px solid #aaa";$("pdfView").appendChild(frame);
-}
-function jpgUI(){panel("PDF to JPG",fileInput(false)+`<label>Page number</label><input id="jpgPage" type="number" min="1" value="1"><button onclick="pdfToJpg()">Convert Page to JPG</button>`)}
-async function pdfToJpg(){
- try{
- const f=$("files").files[0];if(!f)throw Error("PDF select karein.");
- if(!window.pdfjsLib)throw Error("PDF renderer load nahi hua.");
- pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
- const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
- const page=await doc.getPage(Number($("jpgPage").value));const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),v=page.getViewport({scale:1.5});
- canvas.width=v.width;canvas.height=v.height;await page.render({canvasContext:ctx,viewport:v}).promise;
- canvas.toBlob(b=>downloadBlob(b,"page.jpg"),"image/jpeg",.9);result("JPG ready.");
- }catch(e){result(e.message)}
-}
-function rotateUI(){panel("PDF Rotate",fileInput(false)+`<label>Rotation</label><select id="rotation"><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select><button onclick="rotatePDF()">Rotate and Download</button>`)}
-async function rotatePDF(){
- try{
- const f=$("files").files[0];if(!f)throw Error("PDF select karein.");
- const {PDFDocument,degrees}=pdfLib(),doc=await PDFDocument.load(await f.arrayBuffer()),r=Number($("rotation").value);
- doc.getPages().forEach(p=>p.setRotation(degrees((p.getRotation().angle+r)%360)));
- downloadBlob(new Blob([await doc.save()],{type:"application/pdf"}),"rotated.pdf");result("PDF rotate ho gayi.");
- }catch(e){result(e.message)}
-}
-function reorderUI(){panel("PDF Page Reorder",fileInput(false)+`<label>Naya page order (jaise 3,1,2)</label><input id="orderNums" placeholder="3,1,2"><button onclick="reorderPDF()">Reorder PDF</button>`)}
-async function reorderPDF(){
- try{
- const f=$("files").files[0];if(!f)throw Error("PDF select karein.");
- const {PDFDocument}=pdfLib(),src=await PDFDocument.load(await f.arrayBuffer()),out=await PDFDocument.create();
- const order=$("orderNums").value.split(",").map(x=>Number(x.trim())-1);
- if(order.length!==src.get
+</script>
+</body>
+</html>
