@@ -25,13 +25,18 @@ header{
   gap:12px;
 }
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:55px;height:55px;object-fit:contain;background:white;border-radius:10px}
+.logo{
+  width:55px;height:55px;
+  object-fit:contain;background:white;
+  border-radius:10px
+}
 .brand h2{font-size:19px;margin:0}
-nav{display:flex;gap:15px;flex-wrap:wrap;align-items:center}
+nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 nav a{color:white;text-decoration:none;font-size:14px}
 button{
   border:0;border-radius:7px;padding:11px 17px;
-  background:#6554df;color:white;cursor:pointer;font-weight:bold;
+  background:#6554df;color:white;
+  cursor:pointer;font-weight:bold;
 }
 button:hover{opacity:.9}
 .outline{background:white;color:#27205f}
@@ -44,21 +49,25 @@ button:hover{opacity:.9}
 .hero p{font-size:17px;line-height:1.7}
 .section{padding:45px 7%;text-align:center}
 .services{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
   gap:18px;margin-top:25px;
 }
 .service{
-  background:white;padding:25px 15px;border-radius:12px;
+  background:white;padding:25px 15px;
+  border-radius:12px;
   box-shadow:0 3px 15px #00000010;
 }
 .service h3{color:#5142c5}
 .auth-box{
-  display:none;max-width:450px;margin:35px auto;
-  padding:25px;background:white;border-radius:12px;
+  display:none;max-width:450px;
+  margin:35px auto;padding:25px;
+  background:white;border-radius:12px;
   box-shadow:0 3px 20px #00000015;
 }
 .auth-box input,.auth-box select{
-  width:100%;padding:12px;margin:7px 0 14px;
+  width:100%;padding:12px;
+  margin:7px 0 14px;
   border:1px solid #ccc;border-radius:6px;
 }
 .auth-box label{font-size:14px;font-weight:bold}
@@ -67,66 +76,55 @@ button:hover{opacity:.9}
 .tabs{display:flex;gap:10px;margin-bottom:15px}
 .tabs button{flex:1}
 .msg{color:#c0392b;text-align:center;font-size:14px}
-#dashboard{display:none;text-align:center;padding:60px 15px}
-footer{background:#171743;color:white;text-align:center;padding:22px}
-/* Premium Dashboard Sidebar */
-
-#dashboard {
-  text-align: left;
-  padding: 20px;
+#dashboard{display:none;padding:20px}
+.dashboard-layout{
+  display:flex;gap:20px;align-items:flex-start;
 }
-
-.dashboard-layout {
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
+.sidebar{
+  width:240px;min-width:240px;
+  background:#172554;padding:20px 12px;
+  border-radius:14px;
+  display:flex;flex-direction:column;gap:10px;
 }
-
-.sidebar {
-  width: 240px;
-  min-width: 240px;
-  background: #172554;
-  padding: 20px 12px;
-  border-radius: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.sidebar h2{color:#facc15;text-align:center}
+.sidebar button{
+  width:100%;background:transparent;
+  color:white;border:1px solid #475569;
+  padding:12px;text-align:left;
 }
-
-.sidebar h2 {
-  color: #facc15;
-  text-align: center;
+.sidebar button:hover{
+  background:#b89545;color:#172554;
 }
-
-.sidebar button {
-  width: 100%;
-  background: transparent;
-  color: white;
-  border: 1px solid #475569;
-  padding: 12px;
-  text-align: left;
+.dashboard-content{
+  flex:1;min-width:0;
+  background:white;padding:25px;
+  border-radius:14px;
+  min-height:300px;
 }
-
-.sidebar button:hover {
-  background: #b89545;
-  color: #172554;
+.tool-button{
+  display:block;width:100%;
+  max-width:400px;margin:10px auto;
+  padding:14px;background:#172554;
+  color:white;border-radius:8px;
 }
-
-.dashboard-content {
-  flex: 1;
-  background: white;
-  padding: 25px;
-  border-radius: 14px;
+.certificate{
+  display:none;
+  background:#fffdf5;
+  border:5px double #b99b55;
+  padding:25px;margin:25px auto;
+  max-width:650px;color:#202044;
+  text-align:center;
 }
-
-@media(max-width:650px) {
-  .dashboard-layout {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-  }
+footer{
+  background:#171743;color:white;
+  text-align:center;padding:22px;
+}
+@media(max-width:650px){
+  .dashboard-layout{flex-direction:column}
+  .sidebar{width:100%;min-width:0}
+  .dashboard-content{width:100%}
+  header{justify-content:center}
+  nav{justify-content:center}
 }
 </style>
 </head>
@@ -135,16 +133,19 @@ footer{background:#171743;color:white;text-align:center;padding:22px}
 
 <header>
   <div class="brand">
-    <img src="/sushil-cyber-cafe-logo.png" class="logo" alt="Logo">
+    <img src="/sushil-cyber-cafe-logo.png"
+      class="logo" alt="Logo">
     <h2>SUSHIL CYBER CAFE TOOL</h2>
   </div>
+
   <nav>
     <a href="#home">Home</a>
     <a href="#services">Services</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
-    <button onclick="showAuth('login')">Login</button>
-    <button class="outline" onclick="showAuth('register')">Register</button>
+    <button type="button" onclick="showAuth('login')">Login</button>
+    <button type="button" class="outline"
+      onclick="showAuth('register')">Register</button>
   </nav>
 </header>
 
@@ -178,27 +179,30 @@ footer{background:#171743;color:white;text-align:center;padding:22px}
 
 <section class="section" id="contact">
   <h2>Contact Us</h2>
-  <p>Helpline No:- +919598120284
-    E-mail:- prajapatisushil957@gmail.com.</p>
+  <p>Contact details will be updated soon.</p>
 </section>
 
 <div class="auth-box" id="authBox">
+
   <div class="tabs">
-    <button onclick="showAuth('login')">Login</button>
-    <button onclick="showAuth('register')">Register</button>
+    <button type="button" onclick="showAuth('login')">Login</button>
+    <button type="button" onclick="showAuth('register')">Register</button>
   </div>
 
   <form id="loginForm">
     <h2>Login</h2>
     <label>Mobile / Email</label>
     <input name="identifier" required>
+
     <label>Password</label>
     <input name="password" type="password" required>
+
     <button type="submit">Login Now</button>
   </form>
 
   <form id="registerForm" style="display:none">
     <h2>Create Account</h2>
+
     <label>First Name</label>
     <input name="firstName" required>
 
@@ -206,7 +210,8 @@ footer{background:#171743;color:white;text-align:center;padding:22px}
     <input name="lastName" required>
 
     <label>Mobile Number</label>
-    <input name="mobile" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" required>
+    <input name="mobile" type="tel"
+      pattern="[6-9][0-9]{9}" maxlength="10" required>
 
     <label>Shop Name (if applicable)</label>
     <input name="shopName">
@@ -222,84 +227,77 @@ footer{background:#171743;color:white;text-align:center;padding:22px}
     </select>
 
     <label>Password (minimum 6 characters)</label>
-    <input name="password" type="password" minlength="6" maxlength="12" required>
+    <input name="password" type="password"
+      minlength="6" maxlength="72" required>
 
     <label>Confirm Password</label>
-    <input name="confirmPassword" type="password" minlength="6" maxlength="12" required>
+    <input name="confirmPassword" type="password"
+      minlength="6" maxlength="72" required>
 
     <button type="submit">Create Account</button>
   </form>
 
   <p class="msg" id="message"></p>
-  <button class="outline" onclick="closeAuth()">Back to Home</button>
+  <button type="button" class="outline"
+    onclick="closeAuth()">Back to Home</button>
 </div>
 
 </div>
 
 <div id="dashboard">
+
   <div class="dashboard-layout">
 
-  <aside class="sidebar">
-    <h2>SCCT MENU</h2>
+    <aside class="sidebar">
+      <h2>SCCT MENU</h2>
 
-    <button onclick="showDashboardSection('home')">🏠 Dashboard</button>
-    <button onclick="showDashboardSection('tools')">🧰 All Tools</button>
-    <button onclick="showDashboardSection('profile')">👤 My Profile</button>
-    <button onclick="showDashboardSection('certificate')">🏆 My Certificate</button>
-    <button onclick="showDashboardSection('print')">🖨️ Print Services</button>
-    <button onclick="showDashboardSection('pdf')">📄 PDF Tools</button>
-    <button onclick="showDashboardSection('photo')">🖼️ Photo Services</button>
-    <button onclick="showDashboardSection('forms')">📝 Online Forms</button>
-    <button onclick="showDashboardSection('digital')">💻 Digital Services</button>
-    <button onclick="showDashboardSection('history')">📊 Transaction History</button>
-    <button onclick="showDashboardSection('settings')">⚙️ Settings</button>
-    <button onclick="logout()">🚪 Logout</button>
-  </aside>
+      <button onclick="showDashboardSection('home')">🏠 Dashboard</button>
+      <button onclick="showDashboardSection('tools')">🧰 All Tools</button>
+      <button onclick="showDashboardSection('profile')">👤 My Profile</button>
+      <button onclick="showDashboardSection('certificate')">🏆 My Certificate</button>
+      <button onclick="showDashboardSection('print')">🖨️ Print Services</button>
+      <button onclick="showDashboardSection('pdf')">📄 PDF Tools</button>
+      <button onclick="showDashboardSection('photo')">🖼️ Photo Tools</button>
+      <button onclick="showDashboardSection('id')">🪪 ID Card Tools</button>
+      <button onclick="showDashboardSection('typing')">⌨️ Typing Tools</button>
+      <button onclick="showDashboardSection('calculator')">🧮 Calculator Tools</button>
+      <button onclick="showDashboardSection('cyber')">💻 Cyber Cafe Tools</button>
+      <button onclick="showDashboardSection('forms')">📝 Online Forms</button>
+      <button onclick="showDashboardSection('history')">📊 Transaction History</button>
+      <button onclick="showDashboardSection('settings')">⚙️ Settings</button>
+      <button onclick="logout()">🚪 Logout</button>
+    </aside>
 
-  <main class="dashboard-content">
-    <h2>Welcome to Your Dashboard</h2>
-    <p>Your account login is successful.</p>
-  </main>
+    <main class="dashboard-content">
+      <h2>Welcome to Your Dashboard</h2>
+      <p>Your account login is successful.</p>
+      <h3>Namaste <span id="welcomeName"></span></h3>
+      <p id="userInfo"></p>
+    </main>
 
   </div>
-  <h1>Namaste <span id="welcomeName"></span></h1>
-  <p id="userInfo"></p>
-  <h2>Welcome to Your Dashboard</h2>
-<p>Your account login is successful.</p>
 
-<div class="service">
-  <h3>🏆 My Premium Certificate</h3>
-  <p>View your Registration Certificate.</p>
-  <button onclick="showCertificate()">View Certificate</button>
-</div>
+  <div class="certificate" id="certificateBox">
+    <img src="/sushil-cyber-cafe-logo.png"
+      alt="Sushil Cyber Cafe Logo"
+      style="width:120px;height:auto">
 
-<div id="certificateBox" style="display:none;background:#fffdf5;
-border:5px double #b99b55;padding:25px;margin:25px auto;
-max-width:650px;color:#202044;">
+    <h2>SUSHIL CYBER CAFE TOOL</h2>
+    <h1>CERTIFICATE OF REGISTRATION</h1>
+    <p>This certificate is presented to</p>
+    <h2 id="certificateName"></h2>
+    <p>For successful registration on our platform.</p>
+    <p id="certificateType"></p>
+    <p id="certificateDate"></p>
+    <p id="certificateId"></p>
+    <hr>
+    <p>Super Admin</p>
+    <p>Authorized Signature</p>
 
-  <img src="/sushil-cyber-cafe-logo.png"
-     alt="Sushil Cyber Cafe Logo"
-     style="width:120px;height:auto;display:block;margin:0 auto 15px;">
-<h2>SUSHIL CYBER CAFE TOOL</h2>
-  <h1>CERTIFICATE OF REGISTRATION</h1>
-  <p>This certificate is presented to</p>
+    <button onclick="window.print()">Print / Save as PDF</button>
+    <button onclick="showDashboardSection('home')">Back to Dashboard</button>
+  </div>
 
-  <h2 id="certificateName"></h2>
-
-  <p>For successful registration on our platform.</p>
-  <p id="certificateType"></p>
-  <p id="certificateDate"></p>
-  <p id="certificateId"></p>
-
-  <hr>
-  <p>Super Admin</p>
-  <p>Authorized Signature</p>
-
-  <button onclick="window.print()">Print Certificate</button>
-  <button onclick="window.print()">Download / Save as PDF</button>
-</div>
-
-<button onclick="logout()">Logout</button>
 </div>
 
 <footer>
@@ -307,115 +305,145 @@ max-width:650px;color:#202044;">
 </footer>
 
 <script>
-const publicPage=document.getElementById("publicPage");
-const authBox=document.getElementById("authBox");
-const dashboard=document.getElementById("dashboard");
-const message=document.getElementById("message");
+const publicPage = document.getElementById("publicPage");
+const authBox = document.getElementById("authBox");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+const content = document.querySelector(".dashboard-content");
+const certificate = document.getElementById("certificateBox");
 
-function showAuth(type){
-  publicPage.style.display="block";
-  authBox.style.display="block";
-  document.getElementById("loginForm").style.display=
-    type==="login"?"block":"none";
-  document.getElementById("registerForm").style.display=
-    type==="register"?"block":"none";
-  message.textContentfunction showAuth(type){
-  publicPage.style.display="block";
-  authBox.style.display="block";
-  document.getElementById("loginForm").style.display=
-    type==="login"?"block":"none";
-  document.getElementById("registerForm").style.display=
-    type==="register"?"block":"none";
-  message.textContent="";
+function showAuth(type) {
+  dashboard.style.display = "none";
+  publicPage.style.display = "block";
+  authBox.style.display = "block";
+
+  document.getElementById("loginForm").style.display =
+    type === "login" ? "block" : "none";
+
+  document.getElementById("registerForm").style.display =
+    type === "register" ? "block" : "none";
+
+  message.textContent = "";
   authBox.scrollIntoView({behavior:"smooth"});
 }
 
-function closeAuth(){
-  authBox.style.display="none";
-  message.textContent="";
+function closeAuth() {
+  authBox.style.display = "none";
+  message.textContent = "";
 }
 
-function enter(user){
-  publicPage.style.display="none";
-  dashboard.style.display="block";
-
-  document.getElementById("welcomeName").textContent=user.firstName||"";
-
-  document.getElementById("userInfo").textContent=
-    "Account Type: "+(user.userType||"User");
-
-  window.scrollTo(0,0);
-}
-function showDashboardSection(section) {
-  const content = document.querySelector(".dashboard-content");
-  const certificate = document.getElementById("certificateBox");
-
+function enter(user) {
+  publicPage.style.display = "none";
+  dashboard.style.display = "block";
   certificate.style.display = "none";
   content.style.display = "block";
 
-  const categories = {
-    tools: {
-      title: "All Tools",
-      items: [
-        "PDF Tools",
-        "Photo Tools",
-        "ID Card Tools",
-        "Typing Tools",
-        "Calculator Tools",
-        "Cyber Cafe Tools"
-      ]
-    },
-    pdf: {
-      title: "PDF Tools",
-      items: [
-        "Word to PDF", "PDF to Word", "Image to PDF",
-        "Merge PDF", "Split PDF", "PDF Compressor",
-        "PDF Viewer", "PDF Rotate", "PDF to JPG",
-        "PDF Protect", "Add Watermark", "Add Page Number"
-      ]
-    },
-    photo: {
-      title: "Photo Tools",
-      items: [
-        "Photo Resize", "Photo Compress", "Passport Photo",
-        "Photo Crop", "Background Remove",
-        "Photo Format Converter", "Multiple Photo Print"
-      ]
-    },
-    id: {
-      title: "ID Card Tools",
-      items: [
-        "Aadhaar Card Auto Crop",
-        "PAN Card Auto Crop",
-        "Voter ID Auto Crop",
-        "ID Card Print Layout"
-      ]
-    },
-    typing: {
-      title: "Typing Tools",
-      items: [
-        "Hindi Typing", "English Typing",
-        "Unicode Converter", "Font Converter",
-        "Word Counter", "Typing Practice"
-      ]
-    },
-    calculator: {
-      title: "Calculator Tools",
-      items: [
-        "Age Calculator", "GST Calculator",
-        "Percentage Calculator", "EMI Calculator",
-        "Date Calculator", "Invoice Calculator"
-      ]
-    },
-    cyber: {
-      title: "Cyber Cafe Tools",
-      items: [
-        "Print Billing", "Receipt Generator",
-        "Token Generator", "Daily Income Report",
-        "Customer Records", "Transaction History"
-      ]
-    }
-  };
+  document.getElementById("welcomeName").textContent =
+    user.firstName || "";
+
+  document.getElementById("userInfo").textContent =
+    "Account Type: " + (user.userType || "User");
+
+  showDashboardSection("home");
+  window.scrollTo(0,0);
+}
+
+const categories = {
+  tools: {
+    title: "All Tools",
+    items: [
+      ["📄 PDF Tools","pdf"],
+      ["📸 Photo Tools","photo"],
+      ["🪪 ID Card Tools","id"],
+      ["⌨️ Typing Tools","typing"],
+      ["🧮 Calculator Tools","calculator"],
+      ["💻 Cyber Cafe Tools","cyber"]
+    ]
+  },
+
+  pdf: {
+    title: "PDF Tools",
+    items: [
+      "Create Document","Edit Document",
+      "Word to PDF","PDF to Word","Image to PDF",
+      "Merge PDF","Split PDF","PDF Compressor",
+      "PDF Viewer","PDF Rotate","PDF to JPG",
+      "PDF Protect","Add Watermark","Add Page Number",
+      "Text Extractor","Document Scanner"
+    ]
+  },
+
+  photo: {
+    title: "Photo Tools",
+    items: [
+      "Photo Resize","Photo Compress",
+      "Passport Photo","Photo Crop",
+      "Background Remove","Photo Format Converter",
+      "Multiple Photo Print","Photo to Document"
+    ]
+  },
+
+  id: {
+    title: "ID Card Tools",
+    items: [
+      "Aadhaar Card Auto Crop",
+      "PAN Card Auto Crop",
+      "Voter ID Auto Crop",
+      "ID Card Print Layout"
+    ]
+  },
+
+  typing: {
+    title: "Typing Tools",
+    items: [
+      "Hindi Typing","English Typing",
+      "Unicode Converter","Font Converter",
+      "Word Counter","Typing Practice"
+    ]
+  },
+
+  calculator: {
+    title: "Calculator Tools",
+    items: [
+      "Age Calculator","GST Calculator",
+      "Percentage Calculator","EMI Calculator",
+      "Date Calculator","Invoice Calculator"
+    ]
+  },
+
+  cyber: {
+    title: "Cyber Cafe Tools",
+    items: [
+      "Print Billing","Receipt Generator",
+      "Token Generator","Daily Income Report",
+      "Customer Records","Transaction History"
+    ]
+  },
+
+  print: {
+    title: "Print Services",
+    items: ["Document Print","Photo Print","Multiple Page Print"]
+  },
+
+  forms: {
+    title: "Online Forms",
+    items: ["Online Form Assistance","Document Checklist"]
+  },
+
+  history: {
+    title: "Transaction History",
+    items: ["Transaction History"]
+  },
+
+  settings: {
+    title: "Settings",
+    items: ["Account Settings"]
+  }
+};
+
+function showDashboardSection(section) {
+  certificate.style.display = "none";
+  content.style.display = "block";
 
   if (section === "certificate") {
     content.style.display = "none";
@@ -423,156 +451,152 @@ function showDashboardSection(section) {
     return;
   }
 
-  if (section === "home") {
+  if (section === "profile") {
     content.innerHTML =
-      "<h2>Welcome to Dashboard</h2><p>Your account is active.</p>";
+      "<h2>My Profile</h2>" +
+      "<p>Name: " +
+      document.getElementById("welcomeName").textContent +
+      "</p><p>" +
+      document.getElementById("userInfo").textContent +
+      "</p>";
     return;
   }
 
   const data = categories[section];
 
-  if (data) {
-    content.innerHTML = "<h2>" + data.title + "</h2>";
-
-    data.items.forEach(function(item) {
-      const button = document.createElement("button");
-      button.textContent = item;
-      button.style.cssText =
-        "display:block;width:100%;max-width:400px;margin:10px auto;padding:14px;background:#172554;color:white;border-radius:8px;";
-      button.onclick = function() {
-        alert(item + " - Tool coming soon!");
-      };
-      content.appendChild(button);
-    });
-  }
-}
-
-  const content = document.querySelector(".dashboard-content");
-
-  content.style.display = "block";
-
-  const sections = {
-    home: "<h2>Welcome to Dashboard</h2><p>Your account is active.</p>",
-
-    tools: "<h2>All Tools</h2><p>All available tools will appear here.</p>",
-
-    profile: "<h2>My Profile</h2><p>Name: " +
-      document.getElementById("welcomeName").textContent +
-      "</p><p>" +
-      document.getElementById("userInfo").textContent + "</p>",
-
-    print: "<h2>Print Services</h2><p>Print services will appear here.</p>",
-
-    pdf: "<h2>PDF Tools</h2><p>PDF tools will appear here.</p>",
-
-    photo: "<h2>Photo Services</h2><p>Photo services will appear here.</p>",
-
-    forms: "<h2>Online Forms</h2><p>Online forms will appear here.</p>",
-
-    digital: "<h2>Digital Services</h2><p>Digital services will appear here.</p>",
-
-    history: "<h2>Transaction History</h2><p>No transactions available.</p>",
-
-    settings: "<h2>Settings</h2><p>Settings will appear here.</p>"
-  };
-
-  if(section === "certificate"){
-    showCertificate();
-    document.getElementById("certificateBox").scrollIntoView({
-      behavior:"smooth"
-    });
+  if (!data) {
+    content.innerHTML = "<h2>Welcome to Dashboard</h2>";
     return;
   }
 
-  content.innerHTML = sections[section] || "<h2>Section not found</h2>";
+  content.innerHTML = "<h2>" + data.title + "</h2>";
+
+  data.items.forEach(function(item) {
+    const button = document.createElement("button");
+    button.className = "tool-button";
+
+    if (Array.isArray(item)) {
+      button.textContent = item[0];
+      button.onclick = function() {
+        showDashboardSection(item[1]);
+      };
+    } else {
+      button.textContent = item;
+      button.onclick = function() {
+        alert(item + " - Tool coming soon!");
+      };
+    }
+
+    content.appendChild(button);
+  });
 }
-function showCertificate(){
+
+function showCertificate() {
   const userName =
     document.getElementById("welcomeName").textContent;
 
-  document.getElementById("certificateName").textContent=userName;
+  document.getElementById("certificateName").textContent =
+    userName;
 
-  document.getElementById("certificateType").textContent=
+  document.getElementById("certificateType").textContent =
     document.getElementById("userInfo").textContent;
 
-  document.getElementById("certificateId").textContent=
+  document.getElementById("certificateId").textContent =
     "Certificate ID: SCCT-" +
     String(userName.length).padStart(4,"0");
 
-  document.getElementById("certificateDate").textContent=
-    "Registration Date: "+new Date().toLocaleDateString("en-IN");
+  document.getElementById("certificateDate").textContent =
+    "Certificate Date: " +
+    new Date().toLocaleDateString("en-IN");
 
-  document.getElementById("certificateBox").style.display="block";
+  certificate.style.display = "block";
+  certificate.scrollIntoView({behavior:"smooth"});
 }
 
-async function send(url,data){
-  const response=await fetch(url,{
+async function send(url,data) {
+  const response = await fetch(url,{
     method:"POST",
     credentials:"same-origin",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify(data)
   });
-  const result=await response.json();
-  if(!response.ok||!result.ok){
-    throw new Error(result.message||"Request failed");
+
+  const result = await response.json();
+
+  if (!response.ok || !result.ok) {
+    throw new Error(result.message || "Request failed");
   }
+
   return result;
 }
 
-document.getElementById("loginForm").addEventListener("submit",async e=>{
+document.getElementById("loginForm")
+.addEventListener("submit",async function(e) {
   e.preventDefault();
-  message.textContent="Please wait...";
-  const data=Object.fromEntries(new FormData(e.target).entries());
-  try{
-    const result=await send("/api/login",data);
+  message.textContent = "Please wait...";
+
+  const data = Object.fromEntries(
+    new FormData(e.target).entries()
+  );
+
+  try {
+    const result = await send("/api/login",data);
     enter(result.user);
-  }catch(error){
-    message.textContent=error.message;
+  } catch(error) {
+    message.textContent = error.message;
   }
 });
 
-document.getElementById("registerForm").addEventListener("submit",async e=>{
+document.getElementById("registerForm")
+.addEventListener("submit",async function(e) {
   e.preventDefault();
-  message.textContent="Please wait...";
-  const data=Object.fromEntries(new FormData(e.target).entries());
+  message.textContent = "Please wait...";
 
-  if(data.password!==data.confirmPassword){
-    message.textContent="Passwords do not match.";
+  const data = Object.fromEntries(
+    new FormData(e.target).entries()
+  );
+
+  if (data.password !== data.confirmPassword) {
+    message.textContent = "Passwords do not match.";
     return;
   }
 
-  try{
-    const result=await send("/api/register",data);
-    message.textContent="Registration successful. Please login.";
+  try {
+    await send("/api/register",data);
     e.target.reset();
     showAuth("login");
-    message.textContent="Registration successful. Please login.";
-  }catch(error){
-    message.textContent=error.message;
+    message.textContent =
+      "Registration successful. Please login.";
+  } catch(error) {
+    message.textContent = error.message;
   }
 });
 
-async function logout(){
-  try{
+async function logout() {
+  try {
     await send("/api/logout",{});
-    dashboard.style.display="none";
-    publicPage.style.display="block";
+    dashboard.style.display = "none";
+    publicPage.style.display = "block";
     closeAuth();
     window.scrollTo(0,0);
-  }catch(error){
+  } catch(error) {
     alert(error.message);
   }
 }
 
-async function checkSession(){
-  try{
-    const response=await fetch("/api/me",{
+async function checkSession() {
+  try {
+    const response = await fetch("/api/me",{
       credentials:"same-origin",
       cache:"no-store"
     });
-    const result=await response.json();
-    if(result.user) enter(result.user);
-  }catch(error){
+
+    const result = await response.json();
+
+    if (result.user) {
+      enter(result.user);
+    }
+  } catch(error) {
     console.log("Session check failed");
   }
 }
