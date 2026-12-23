@@ -339,7 +339,106 @@ function enter(user){
 
   window.scrollTo(0,0);
 }
-function showDashboardSection(section){
+function showDashboardSection(section) {
+  const content = document.querySelector(".dashboard-content");
+  const certificate = document.getElementById("certificateBox");
+
+  certificate.style.display = "none";
+  content.style.display = "block";
+
+  const categories = {
+    tools: {
+      title: "All Tools",
+      items: [
+        "PDF Tools",
+        "Photo Tools",
+        "ID Card Tools",
+        "Typing Tools",
+        "Calculator Tools",
+        "Cyber Cafe Tools"
+      ]
+    },
+    pdf: {
+      title: "PDF Tools",
+      items: [
+        "Word to PDF", "PDF to Word", "Image to PDF",
+        "Merge PDF", "Split PDF", "PDF Compressor",
+        "PDF Viewer", "PDF Rotate", "PDF to JPG",
+        "PDF Protect", "Add Watermark", "Add Page Number"
+      ]
+    },
+    photo: {
+      title: "Photo Tools",
+      items: [
+        "Photo Resize", "Photo Compress", "Passport Photo",
+        "Photo Crop", "Background Remove",
+        "Photo Format Converter", "Multiple Photo Print"
+      ]
+    },
+    id: {
+      title: "ID Card Tools",
+      items: [
+        "Aadhaar Card Auto Crop",
+        "PAN Card Auto Crop",
+        "Voter ID Auto Crop",
+        "ID Card Print Layout"
+      ]
+    },
+    typing: {
+      title: "Typing Tools",
+      items: [
+        "Hindi Typing", "English Typing",
+        "Unicode Converter", "Font Converter",
+        "Word Counter", "Typing Practice"
+      ]
+    },
+    calculator: {
+      title: "Calculator Tools",
+      items: [
+        "Age Calculator", "GST Calculator",
+        "Percentage Calculator", "EMI Calculator",
+        "Date Calculator", "Invoice Calculator"
+      ]
+    },
+    cyber: {
+      title: "Cyber Cafe Tools",
+      items: [
+        "Print Billing", "Receipt Generator",
+        "Token Generator", "Daily Income Report",
+        "Customer Records", "Transaction History"
+      ]
+    }
+  };
+
+  if (section === "certificate") {
+    content.style.display = "none";
+    showCertificate();
+    return;
+  }
+
+  if (section === "home") {
+    content.innerHTML =
+      "<h2>Welcome to Dashboard</h2><p>Your account is active.</p>";
+    return;
+  }
+
+  const data = categories[section];
+
+  if (data) {
+    content.innerHTML = "<h2>" + data.title + "</h2>";
+
+    data.items.forEach(function(item) {
+      const button = document.createElement("button");
+      button.textContent = item;
+      button.style.cssText =
+        "display:block;width:100%;max-width:400px;margin:10px auto;padding:14px;background:#172554;color:white;border-radius:8px;";
+      button.onclick = function() {
+        alert(item + " - Tool coming soon!");
+      };
+      content.appendChild(button);
+    });
+  }
+}
 
   const content = document.querySelector(".dashboard-content");
 
