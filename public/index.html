@@ -339,7 +339,47 @@ function enter(user){
 
   window.scrollTo(0,0);
 }
+function showDashboardSection(section){
 
+  const content = document.querySelector(".dashboard-content");
+
+  content.style.display = "block";
+
+  const sections = {
+    home: "<h2>Welcome to Dashboard</h2><p>Your account is active.</p>",
+
+    tools: "<h2>All Tools</h2><p>All available tools will appear here.</p>",
+
+    profile: "<h2>My Profile</h2><p>Name: " +
+      document.getElementById("welcomeName").textContent +
+      "</p><p>" +
+      document.getElementById("userInfo").textContent + "</p>",
+
+    print: "<h2>Print Services</h2><p>Print services will appear here.</p>",
+
+    pdf: "<h2>PDF Tools</h2><p>PDF tools will appear here.</p>",
+
+    photo: "<h2>Photo Services</h2><p>Photo services will appear here.</p>",
+
+    forms: "<h2>Online Forms</h2><p>Online forms will appear here.</p>",
+
+    digital: "<h2>Digital Services</h2><p>Digital services will appear here.</p>",
+
+    history: "<h2>Transaction History</h2><p>No transactions available.</p>",
+
+    settings: "<h2>Settings</h2><p>Settings will appear here.</p>"
+  };
+
+  if(section === "certificate"){
+    showCertificate();
+    document.getElementById("certificateBox").scrollIntoView({
+      behavior:"smooth"
+    });
+    return;
+  }
+
+  content.innerHTML = sections[section] || "<h2>Section not found</h2>";
+}
 function showCertificate(){
   const userName =
     document.getElementById("welcomeName").textContent;
