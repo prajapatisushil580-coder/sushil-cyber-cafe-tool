@@ -62,7 +62,7 @@ app.post("/api/register", authLimit, async (req, res) => {
     if (!["Shop Owner", "Retail", "Public user"].includes(userType)) {
       return res.status(400).json({ error: "This account type cannot be registered publicly." });
     }
-    if (typeof password !== "string" || password.length < 12 || password.length > 72 || password !== confirmPassword) {
+    if (typeof password !== "string" || password.length < 6 || password.length > 12 || password !== confirmPassword) {
       return res.status(400).json({ error: "Password must be 12-72 characters and both password fields must match." });
     }
     const hash = await bcrypt.hash(password, 12);
