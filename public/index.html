@@ -201,6 +201,7 @@ max-width:650px;color:#202044;">
 
   <p>For successful registration on our platform.</p>
   <p id="certificateType"></p>
+  <p id="certificateDate"></p>
   <p id="certificateId"></p>
 
   <hr>
@@ -241,7 +242,18 @@ function closeAuth(){
 }
 
 function enter(user){
-  function showCertificate(){
+  publicPage.style.display="none";
+  dashboard.style.display="block";
+
+  document.getElementById("welcomeName").textContent=user.firstName||"";
+
+  document.getElementById("userInfo").textContent=
+    "Account Type: "+(user.userType||"User");
+
+  window.scrollTo(0,0);
+}
+
+function showCertificate(){
   const userName =
     document.getElementById("welcomeName").textContent;
 
@@ -254,14 +266,10 @@ function enter(user){
     "Certificate ID: SCCT-" +
     String(userName.length).padStart(4,"0");
 
+  document.getElementById("certificateDate").textContent=
+    "Registration Date: "+new Date().toLocaleDateString("en-IN");
+
   document.getElementById("certificateBox").style.display="block";
-  }
-  publicPage.style.display="none";
-  dashboard.style.display="block";
-  document.getElementById("welcomeName").textContent=user.firstName||"";
-  document.getElementById("userInfo").textContent=
-    "Account Type: "+(user.userType||"User");
-  window.scrollTo(0,0);
 }
 
 async function send(url,data){
