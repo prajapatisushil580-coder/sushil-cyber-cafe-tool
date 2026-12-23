@@ -181,8 +181,37 @@ footer{background:#171743;color:white;text-align:center;padding:22px}
   <h1>Namaste <span id="welcomeName"></span></h1>
   <p id="userInfo"></p>
   <h2>Welcome to Your Dashboard</h2>
-  <p>Your account login is successful.</p>
-  <button onclick="logout()">Logout</button>
+<p>Your account login is successful.</p>
+
+<div class="service">
+  <h3>🏆 My Premium Certificate</h3>
+  <p>View your Registration Certificate.</p>
+  <button onclick="showCertificate()">View Certificate</button>
+</div>
+
+<div id="certificateBox" style="display:none;background:#fffdf5;
+border:5px double #b99b55;padding:25px;margin:25px auto;
+max-width:650px;color:#202044;">
+
+  <h2>SUSHIL CYBER CAFE TOOL</h2>
+  <h1>CERTIFICATE OF REGISTRATION</h1>
+  <p>This certificate is presented to</p>
+
+  <h2 id="certificateName"></h2>
+
+  <p>For successful registration on our platform.</p>
+  <p id="certificateType"></p>
+  <p id="certificateId"></p>
+
+  <hr>
+  <p>Super Admin</p>
+  <p>Authorized Signature</p>
+
+  <button onclick="window.print()">Print Certificate</button>
+  <button onclick="window.print()">Download / Save as PDF</button>
+</div>
+
+<button onclick="logout()">Logout</button>
 </div>
 
 <footer>
@@ -212,6 +241,21 @@ function closeAuth(){
 }
 
 function enter(user){
+  function showCertificate(){
+  const userName =
+    document.getElementById("welcomeName").textContent;
+
+  document.getElementById("certificateName").textContent=userName;
+
+  document.getElementById("certificateType").textContent=
+    document.getElementById("userInfo").textContent;
+
+  document.getElementById("certificateId").textContent=
+    "Certificate ID: SCCT-" +
+    String(userName.length).padStart(4,"0");
+
+  document.getElementById("certificateBox").style.display="block";
+  }
   publicPage.style.display="none";
   dashboard.style.display="block";
   document.getElementById("welcomeName").textContent=user.firstName||"";
