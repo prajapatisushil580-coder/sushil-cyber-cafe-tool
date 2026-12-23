@@ -3,205 +3,296 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sushil Cyber Cafe Tool</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUSHIL CYBER CAFE TOOL</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f1ff;color:#241b3d}
-main{max-width:520px;margin:35px auto;padding:18px}
-.panel{background:white;padding:25px;border-radius:18px;box-shadow:0 8px 28px #38206a12}
-h1{color:#653ac2}
-label{display:block;margin:12px 0 5px}
-input,select{width:100%;padding:12px;border:1px solid #d8d0e9;border-radius:9px;font-size:16px}
-button{padding:13px;border:0;border-radius:9px;background:#653ac2;color:white;font-weight:bold;margin-top:14px;width:100%;font-size:16px}
-.tabs{display:flex;gap:8px}
-.tabs button{background:#eee8fb;color:#4d3285}
-.tabs button.active{background:#653ac2;color:white}
-.hidden{display:none}
-.msg{margin-top:12px;white-space:pre-wrap}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f5f6ff;
+  color:#202044;
+}
+header{
+  background:#171743;
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:55px;height:55px;object-fit:contain;background:white;border-radius:10px}
+.brand h2{font-size:19px;margin:0}
+nav{display:flex;gap:15px;flex-wrap:wrap;align-items:center}
+nav a{color:white;text-decoration:none;font-size:14px}
+button{
+  border:0;border-radius:7px;padding:11px 17px;
+  background:#6554df;color:white;cursor:pointer;font-weight:bold;
+}
+button:hover{opacity:.9}
+.outline{background:white;color:#27205f}
+.hero{
+  padding:65px 7%;text-align:center;
+  background:linear-gradient(135deg,#211b62,#6554df);
+  color:white;
+}
+.hero h1{font-size:38px;margin:0 0 15px}
+.hero p{font-size:17px;line-height:1.7}
+.section{padding:45px 7%;text-align:center}
+.services{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:18px;margin-top:25px;
+}
+.service{
+  background:white;padding:25px 15px;border-radius:12px;
+  box-shadow:0 3px 15px #00000010;
+}
+.service h3{color:#5142c5}
+.auth-box{
+  display:none;max-width:450px;margin:35px auto;
+  padding:25px;background:white;border-radius:12px;
+  box-shadow:0 3px 20px #00000015;
+}
+.auth-box input,.auth-box select{
+  width:100%;padding:12px;margin:7px 0 14px;
+  border:1px solid #ccc;border-radius:6px;
+}
+.auth-box label{font-size:14px;font-weight:bold}
+.auth-box h2{text-align:center}
+.auth-box button{width:100%;margin-top:8px}
+.tabs{display:flex;gap:10px;margin-bottom:15px}
+.tabs button{flex:1}
+.msg{color:#c0392b;text-align:center;font-size:14px}
+#dashboard{display:none;text-align:center;padding:60px 15px}
+footer{background:#171743;color:white;text-align:center;padding:22px}
 </style>
-  width: 100%;
-  background: #ffffff;
-  padding: 12px 20px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.site-logo {
-  width: 100%;
-  max-width: 650px;
-  height: auto;
-  object-fit: contain;
-}
 </head>
+
 <body>
-  <header class="site-header">
-  <img
-    src="/sushil-cyber-cafe-logo.png"
-    alt="Sushil Cyber Cafe Tool Logo"
-    class="site-logo"
-  >
-  </header>
-<main>
-<section class="panel">
 
-<div id="auth">
-<h1>Sushil Cyber Cafe Tool</h1>
-<p>Apna account banayein ya login karein.</p>
+<header>
+  <div class="brand">
+    <img src="/sushil-cyber-cafe-logo.png" class="logo" alt="Logo">
+    <h2>SUSHIL CYBER CAFE TOOL</h2>
+  </div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button onclick="showAuth('login')">Login</button>
+    <button class="outline" onclick="showAuth('register')">Register</button>
+  </nav>
+</header>
 
-<div class="tabs">
-<button id="loginTab" class="active" type="button">Login</button>
-<button id="registerTab" type="button">Registration</button>
-</div>
+<div id="publicPage">
 
-<form id="loginForm">
-<label>Email ya Mobile</label>
-<input name="identifier" required>
-<label>Password</label>
-<input name="password" type="password" required>
-<button>Login</button>
-</form>
-
-<form id="registerForm" class="hidden">
-<label>First Name</label>
-<input name="firstName" required>
-
-<label>Last Name</label>
-<input name="lastName" required>
-
-<label>Mobile Number</label>
-<input name="mobile" pattern="[6-9][0-9]{9}" maxlength="10" required>
-
-<label>Shop Name</label>
-<input name="shopName" required>
-
-<label>Email</label>
-<input name="email" type="email" required>
-
-<label>User Type</label>
-<select name="userType" required>
-<option value="">Choose</option>
-<option>Shop Owner</option>
-<option>Retail</option>
-<option>Public user</option>
-</select>
-
-<label>Password (12 characters minimum)</label>
-<input name="password" type="password" minlength="12" maxlength="72" required>
-
-<label>Confirm Password</label>
-<input name="confirmPassword" type="password" minlength="12" maxlength="72" required>
-
-<button>Register</button>
-</form>
-
-<div id="message" class="msg"></div>
-</div>
-
-<div id="dashboard" class="hidden">
-<h1>Namaste! 👋</h1>
-<p id="userInfo"></p>
-<h2>Welcome to Dashboard</h2>
-<p>Sushil Cyber Cafe Tool mein aapka swagat hai.</p>
-<button id="logoutBtn">Logout</button>
-</div>
-
+<section class="hero" id="home">
+  <h1>Namaste</h1>
+  <h2>Welcome to SUSHIL CYBER CAFE TOOL</h2>
+  <p>Aapki Digital Services ka ek saral platform.</p>
+  <button onclick="showAuth('register')">Get Started</button>
+  <button class="outline" onclick="showAuth('login')">Login</button>
 </section>
-</main>
+
+<section class="section" id="services">
+  <h2>Our Services</h2>
+  <p>Hamari digital services</p>
+  <div class="services">
+    <div class="service"><h3>🖨️ Print</h3><p>Printing services</p></div>
+    <div class="service"><h3>📄 Scan</h3><p>Document scanning</p></div>
+    <div class="service"><h3>📑 PDF Tools</h3><p>PDF related services</p></div>
+    <div class="service"><h3>📸 Photo</h3><p>Photo related services</p></div>
+    <div class="service"><h3>💻 Online Forms</h3><p>Online form assistance</p></div>
+    <div class="service"><h3>🌐 Digital Services</h3><p>Digital work assistance</p></div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2>About Us</h2>
+  <p>SUSHIL CYBER CAFE TOOL ek digital service platform hai.</p>
+</section>
+
+<section class="section" id="contact">
+  <h2>Contact Us</h2>
+  <p>Contact details will be added soon.</p>
+</section>
+
+<div class="auth-box" id="authBox">
+  <div class="tabs">
+    <button onclick="showAuth('login')">Login</button>
+    <button onclick="showAuth('register')">Register</button>
+  </div>
+
+  <form id="loginForm">
+    <h2>Login</h2>
+    <label>Mobile / Email</label>
+    <input name="identifier" required>
+    <label>Password</label>
+    <input name="password" type="password" required>
+    <button type="submit">Login Now</button>
+  </form>
+
+  <form id="registerForm" style="display:none">
+    <h2>Create Account</h2>
+    <label>First Name</label>
+    <input name="firstName" required>
+
+    <label>Last Name</label>
+    <input name="lastName" required>
+
+    <label>Mobile Number</label>
+    <input name="mobile" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" required>
+
+    <label>Shop Name (if applicable)</label>
+    <input name="shopName">
+
+    <label>Email</label>
+    <input name="email" type="email">
+
+    <label>Account Type</label>
+    <select name="userType" required>
+      <option value="Public user">Public User</option>
+      <option value="Shop Owner">Shop Owner</option>
+      <option value="Retail">Retail</option>
+    </select>
+
+    <label>Password (minimum 12 characters)</label>
+    <input name="password" type="password" minlength="12" maxlength="72" required>
+
+    <label>Confirm Password</label>
+    <input name="confirmPassword" type="password" minlength="12" maxlength="72" required>
+
+    <button type="submit">Create Account</button>
+  </form>
+
+  <p class="msg" id="message"></p>
+  <button class="outline" onclick="closeAuth()">Back to Home</button>
+</div>
+
+</div>
+
+<div id="dashboard">
+  <h1>Namaste <span id="welcomeName"></span></h1>
+  <p id="userInfo"></p>
+  <h2>Welcome to Your Dashboard</h2>
+  <p>Your account login is successful.</p>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<footer>
+  <p>© 2026 SUSHIL CYBER CAFE TOOL | All Rights Reserved</p>
+</footer>
 
 <script>
-const $=id=>document.getElementById(id);
-const auth=$("auth");
-const dashboard=$("dashboard");
-const message=$("message");
+const publicPage=document.getElementById("publicPage");
+const authBox=document.getElementById("authBox");
+const dashboard=document.getElementById("dashboard");
+const message=document.getElementById("message");
 
-function showTab(which){
-const login=which==="login";
-$("loginForm").classList.toggle("hidden",!login);
-$("registerForm").classList.toggle("hidden",login);
-$("loginTab").classList.toggle("active",login);
-$("registerTab").classList.toggle("active",!login);
-message.textContent="";
+function showAuth(type){
+  publicPage.style.display="block";
+  authBox.style.display="block";
+  document.getElementById("loginForm").style.display=
+    type==="login"?"block":"none";
+  document.getElementById("registerForm").style.display=
+    type==="register"?"block":"none";
+  message.textContent="";
+  authBox.scrollIntoView({behavior:"smooth"});
+}
+
+function closeAuth(){
+  authBox.style.display="none";
+  message.textContent="";
 }
 
 function enter(user){
-auth.classList.add("hidden");
-dashboard.classList.remove("hidden");
-$("userInfo").textContent=
-(user.firstName||"User")+" "+(user.lastName||"")+" | "+(user.userType||"");
+  publicPage.style.display="none";
+  dashboard.style.display="block";
+  document.getElementById("welcomeName").textContent=user.firstName||"";
+  document.getElementById("userInfo").textContent=
+    "Account Type: "+(user.userType||"User");
+  window.scrollTo(0,0);
 }
-
-$("loginTab").onclick=()=>showTab("login");
-$("registerTab").onclick=()=>showTab("register");
 
 async function send(url,data){
-const r=await fetch(url,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-credentials:"same-origin",
-body:JSON.stringify(data)
-});
-const j=await r.json();
-if(!r.ok)throw Error(j.error||"Request failed");
-return j;
+  const response=await fetch(url,{
+    method:"POST",
+    credentials:"same-origin",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(data)
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok){
+    throw new Error(result.message||"Request failed");
+  }
+  return result;
 }
 
-$("loginForm").onsubmit=async e=>{
-e.preventDefault();
-const data=Object.fromEntries(new FormData(e.target));
-try{
-const j=await send("/api/login",data);
-enter(j.user);
-}catch(x){
-message.textContent=x.message;
-}
-};
-
-$("registerForm").onsubmit=async e=>{
-e.preventDefault();
-const data=Object.fromEntries(new FormData(e.target));
-
-if(data.password!==data.confirmPassword){
-message.textContent="Dono password ek jaise hone chahiye.";
-return;
-}
-
-delete data.confirmPassword;
-
-try{
-const j=await send("/api/register",data);
-enter(j.user);
-}catch(x){
-message.textContent=x.message;
-}
-};
-
-$("logoutBtn").onclick=async()=>{
-try{
-await send("/api/logout",{});
-dashboard.classList.add("hidden");
-auth.classList.remove("hidden");
-$("loginForm").reset();
-showTab("login");
-}catch(x){
-message.textContent=x.message;
-}
-};
-
-(async()=>{
-try{
-const r=await fetch("/api/me",{
-credentials:"same-origin",
-cache:"no-store"
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  message.textContent="Please wait...";
+  const data=Object.fromEntries(new FormData(e.target).entries());
+  try{
+    const result=await send("/api/login",data);
+    enter(result.user);
+  }catch(error){
+    message.textContent=error.message;
+  }
 });
 
-if(r.ok){
-const j=await r.json();
-if(j.user)enter(j.user);
+document.getElementById("registerForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  message.textContent="Please wait...";
+  const data=Object.fromEntries(new FormData(e.target).entries());
+
+  if(data.password!==data.confirmPassword){
+    message.textContent="Passwords do not match.";
+    return;
+  }
+
+  try{
+    const result=await send("/api/register",data);
+    message.textContent="Registration successful. Please login.";
+    e.target.reset();
+    showAuth("login");
+    message.textContent="Registration successful. Please login.";
+  }catch(error){
+    message.textContent=error.message;
+  }
+});
+
+async function logout(){
+  try{
+    await send("/api/logout",{});
+    dashboard.style.display="none";
+    publicPage.style.display="block";
+    closeAuth();
+    window.scrollTo(0,0);
+  }catch(error){
+    alert(error.message);
+  }
 }
-}catch(e){}
-})();
+
+async function checkSession(){
+  try{
+    const response=await fetch("/api/me",{
+      credentials:"same-origin",
+      cache:"no-store"
+    });
+    const result=await response.json();
+    if(result.user) enter(result.user);
+  }catch(error){
+    console.log("Session check failed");
+  }
+}
+
+checkSession();
 </script>
+
 </body>
 </html>
