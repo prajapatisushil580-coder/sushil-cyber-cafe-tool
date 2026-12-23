@@ -1,641 +1,645 @@
-
 <!DOCTYPE html>
 <html lang="hi">
-  <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#6B587C">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SUSHIL CYBER CAFE TOOL</title>
-<style>
+<meta name="theme-color" content="#A9153D">
 
+<style>
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
   font-family: Arial, sans-serif;
-  background: #2C2830;
-  color: #FFFFFF;
+  background: #62A7EA;
+  color: #222;
+  line-height: 1.5;
 }
 
 header {
-  background: #2C2830;
-  color: #F3BF4C;
-  padding: 18px;
-  text-align: center;
+  background: #A9153D;
+  color: white;
+  padding: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-header img {
-  width: 75px;
-  height: 75px;
-  object-fit: contain;
+.nav {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-header h1 {
-  font-size: 23px;
-  margin: 8px 0;
+.logo {
+  font-size: 21px;
+  font-weight: bold;
 }
 
 nav {
   display: flex;
-  justify-content: center;
-  gap: 10px;
   flex-wrap: wrap;
-  background: #6B587C;
-  padding: 12px;
+  gap: 15px;
 }
 
-button {
-  border: 0;
-  border-radius: 7px;
-  padding: 11px 17px;
-  background: #F3BF4C;
-  color: #2C2830;
-  cursor: pointer;
+nav a {
+  color: white;
+  text-decoration: none;
   font-weight: bold;
 }
 
-button:hover {
-  background: #FFFFFF;
+nav a:hover {
+  color: #F2EA1E;
 }
 
-nav button {
-  background: #2C2830;
-  color: #F3BF4C;
+.hero {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 35px 20px;
+  background: #A9153D;
+  color: white;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-block;
+  background: #F2EA1E;
+  color: #222;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  margin: 5px;
+}
+
+.btn:hover {
+  background: #fff;
+}
+
+.stats {
+  max-width: 1100px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 10px;
+}
+
+.stat-card {
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stat-card h2 {
+  color: #A9153D;
+  font-size: 25px;
 }
 
 .container {
-  max-width: 1000px;
-  margin: 22px auto;
-  padding: 15px;
-}
-
-.panel {
-  background: #6B587C;
-  color: #FFFFFF;
-  padding: 22px;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px #0005;
-  margin-bottom: 18px;
-}
-
-.hidden {
-  display: none !important;
-}
-
-input, select, textarea {
-  width: 100%;
+  max-width: 1200px;
+  margin: 20px auto;
   padding: 12px;
-  margin: 8px 0 14px;
-  border: 1px solid #F3BF4C;
-  border-radius: 7px;
-  font-size: 16px;
-  background: #2C2830;
-  color: #FFFFFF;
 }
 
-label {
-  font-weight: bold;
-  color: #F3BF4C;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 14px;
-}
-
-.tile {
-  background: #2C2830;
-  color: #F3BF4C;
-  border: 1px solid #F3BF4C;
-  border-radius: 10px;
-  padding: 20px;
+.section-title {
   text-align: center;
-  cursor: pointer;
-  font-weight: bold;
+  margin: 20px 0;
+  color: #222;
 }
 
-.tile:hover {
-  background: #6B587C;
-}
-
-.message {
-  padding: 10px;
-  border-radius: 7px;
-  margin: 10px 0;
-}
-
-.error {
-  background: #fee2e2;
-  color: #991b1b;
-}
-
-.success {
-  background: #dcfce7;
-  color: #166534;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  background: #2C2830;
-  color: #F3BF4C;
-  margin-top: 35px;
-}
-
-.hero-banner img {
-  display: block;
+.search-box {
   width: 100%;
-  height: auto;
-  border-radius: 14px;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  margin-bottom: 20px;
+  font-size: 16px;
 }
 
-.home-welcome {
-  text-align: center;
-  padding: 20px;
+.main-layout {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 18px;
 }
 
+.sidebar, .content-area {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+@media(max-width:700px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 23px;
+  }
+
+  .nav {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+}
 </style>
 </head>
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js")
-      .then(() => console.log("App Ready"))
-      .catch(error => console.log(error));
-  });
-}
-  </script>
+
 <body>
 
 <header>
-<img src="/sushil-cyber-cafe-logo.png" alt="Sushil Cyber Cafe Logo">
-<h1>SUSHIL CYBER CAFE TOOL</h1>
-<p>आपकी डिजिटल सेवाओं का एक ही स्थान</p>
+  <div class="nav">
+    <div class="logo">SUSHIL CYBER CAFE TOOL</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#tools">Tools</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+      <a href="#login">Login</a>
+    </nav>
+  </div>
 </header>
 
-<nav>
-<button onclick="showPage('home')">Home</button>
-<button onclick="showPage('login')">Login</button>
-<button onclick="showPage('register')">Register</button>
-<button onclick="showPage('tools')">All Tools</button>
-</nav>
+<section class="hero" id="home">
+  <h1>Welcome to Sushil Cyber Cafe Tool</h1>
+  <p>All Digital Services and Useful Online Tools in One Place</p>
+  <a href="#tools" class="btn">Explore Tools</a>
+  <a href="#login" class="btn">Login / Register</a>
+</section>
 
-<main class="container">
-
-<section id="home" class="panel">
-  <div class="hero-banner" style="
-  display:block;
-  width:100%;
-  opacity:1;
-  visibility:visible;
-  position:relative;
-  z-index:10;
-  margin-bottom:20px;
-">
-  <img
-    src="/homepage-banner.png"
-    alt="Sushil Cyber Cafe Tool Banner"
-    style="
-      display:block;
-      width:100%;
-      height:auto;
-      min-height:150px;
-      object-fit:contain;
-      border-radius:14px;
-    "
-  >
+<section class="stats">
+  <div class="stat-card">
+    <h2>50+</h2>
+    <p>Tools Planned</p>
   </div>
-<h2>Welcome to Sushil Cyber Cafe Tool</h2>
-<p>यहाँ आपको PDF, Photo, Typing, Calculator और Cyber Cafe के उपयोगी टूल मिलेंगे।</p>
-<button onclick="showPage('login')">Login करें</button>
-<button onclick="showPage('register')">नया अकाउंट बनाएँ</button>
+  <div class="stat-card">
+    <h2>7</h2>
+    <p>Categories</p>
+  </div>
+  <div class="stat-card">
+    <h2>Free</h2>
+    <p>Basic Tools</p>
+  </div>
+  <div class="stat-card">
+    <h2>24/7</h2>
+    <p>Online Access</p>
+  </div>
 </section>
 
-<section id="login" class="panel hidden">
-<h2>Login</h2>
-<div id="loginMessage"></div>
-<form id="loginForm">
-<label>Email या Mobile Number</label>
-<input id="loginIdentifier" required autocomplete="username">
-<label>Password</label>
-<input id="loginPassword" type="password" required autocomplete="current-password">
-<button type="submit" id="loginButton">Login करें</button>
-</form>
-<p>अकाउंट नहीं है? <a href="#" onclick="showPage('register')">Register करें</a></p>
-</section>
+<div class="container" id="tools">
+  <h2 class="section-title">Explore Our Tools</h2>
 
-<section id="register" class="panel hidden">
-<h2>नया अकाउंट बनाएँ</h2>
-<div id="registerMessage"></div>
-<form id="registerForm">
-<label>First Name</label>
-<input id="firstName" required maxlength="50">
-<label>Last Name</label>
-<input id="lastName" required maxlength="50">
-<label>Mobile Number</label>
-<input id="mobile" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required>
-<label>Shop Name (यदि लागू हो)</label>
-<input id="shopName" maxlength="100">
-<label>Email</label>
-<input id="email" type="email" required>
-<label>User Type</label>
-<select id="userType" required>
-<option value="Shop Owner">Shop Owner</option>
-<option value="Retail">Retail</option>
-<option value="Public user">Public user</option>
-</select>
-<label>Password (कम से कम 6 अक्षर)</label>
-<input id="registerPassword" type="password" minlength="6" maxlength="72" required>
-<label>Confirm Password</label>
-<input id="confirmPassword" type="password" minlength="6" maxlength="72" required>
-<button type="submit" id="registerButton">Register करें</button>
-</form>
-</section>
+  <input
+    type="search"
+    id="searchInput"
+    class="search-box"
+    placeholder="Search your tools..."
+  >
 
-<section id="dashboard" class="panel hidden">
-<h2>Dashboard</h2>
-<p id="welcomeUser"></p>
-<button onclick="showPage('tools')">All Tools</button>
-<button onclick="showPage('profile')">My Profile</button>
-<button onclick="logout()">Logout</button>
-</section>
+  <div class="main-layout">
+    <aside class="sidebar">
+  <h3>Tool Categories</h3>
+  <br>
+  <button class="btn" onclick="filterCategory('All Tools')">All Tools</button>
+  <button class="btn" onclick="filterCategory('Document Tools')">Document Tools</button>
+  <button class="btn" onclick="filterCategory('Converters')">Converters</button>
+  <button class="btn" onclick="filterCategory('Calculators')">Calculators</button>
+  <button class="btn" onclick="filterCategory('Utilities')">Utilities</button>
+  <button class="btn" onclick="filterCategory('CSC VLE Tools')">CSC VLE Tools</button>
+  <button class="btn" onclick="filterCategory('Smart AI Tools')">Smart AI Tools</button>
 
-<section id="profile" class="panel hidden">
-<h2>My Profile</h2>
-<div id="profileDetails"></div>
-<button onclick="showPage('dashboard')">Dashboard</button>
-</section>
+  <hr style="margin:15px 0">
 
-<section id="tools" class="panel hidden">
-<h2>All Tools</h2>
-<div class="grid" id="toolCategories"></div>
-</section>
+  <h3>Contact Us</h3>
+  <p>Sushil Cyber Cafe Tool</p>
+  <p>Digital Services Platform</p>
+</aside>
 
-<section id="toolArea" class="panel hidden">
-<h2 id="toolTitle">Tool</h2>
-<div id="toolContent"></div>
-<button onclick="showPage('tools')">वापस जाएँ</button>
-</section>
-
+<main class="content-area">
+  <div id="toolGrid" class="tool-grid"></div>
 </main>
+</div>
+</div>
 
-<footer>
-<p>© 2026 SUSHIL CYBER CAFE TOOL</p>
-<p>यह एक स्वतंत्र डिजिटल सेवा प्लेटफॉर्म है।</p>
+<section class="container" id="login">
+  <div class="content-area">
+    <h2 class="section-title">Login / Register</h2>
+
+    <div style="max-width:450px;margin:auto">
+      <h3>Login</h3>
+      <input id="loginIdentifier" class="search-box" placeholder="Mobile or Email">
+      <input id="loginPassword" type="password" class="search-box" placeholder="Password">
+      <button class="btn" onclick="loginUser()">Login</button>
+
+      <hr style="margin:20px 0">
+
+      <h3>Create Account</h3>
+      <input id="firstName" class="search-box" placeholder="First Name">
+      <input id="lastName" class="search-box" placeholder="Last Name">
+      <input id="mobile" class="search-box" placeholder="10 Digit Mobile Number">
+      <input id="shopName" class="search-box" placeholder="Shop Name (optional)">
+      <input id="email" type="email" class="search-box" placeholder="Email">
+
+      <select id="userType" class="search-box">
+        <option value="Public user">Public User</option>
+        <option value="Shop Owner">Shop Owner</option>
+        <option value="Retail">Retail</option>
+      </select>
+
+      <input id="registerPassword" type="password" class="search-box" placeholder="Password">
+      <input id="confirmPassword" type="password" class="search-box" placeholder="Confirm Password">
+
+      <button class="btn" onclick="registerUser()">Register</button>
+      <p id="authMessage"></p>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="about">
+  <div class="content-area">
+    <h2>About Us</h2>
+    <p>Sushil Cyber Cafe Tool is a digital platform planned to bring useful cyber cafe tools and services together.</p>
+  </div>
+</section>
+
+<section class="container" id="contact">
+  <div class="content-area">
+    <h2>Contact Us</h2>
+    <p>Welcome to Sushil Cyber Cafe Tool.</p>
+  </div>
+</section>
+
+<footer style="background:#A9153D;color:white;text-align:center;padding:20px">
+  © 2026 Sushil Cyber Cafe Tool
 </footer>
-
 <script>
+const tools = [
+  {name:"Resume / CV Maker",category:"Document Tools",desc:"Create a professional resume."},
+  {name:"Marriage Biodata Maker",category:"Document Tools",desc:"Create marriage biodata."},
+  {name:"Invoice Generator",category:"Document Tools",desc:"Prepare invoices."},
+  {name:"Salary Slip Generator",category:"Document Tools",desc:"Create salary slips."},
+  {name:"Cover Letter Maker",category:"Document Tools",desc:"Prepare cover letters."},
+  {name:"Affidavit Format",category:"Document Tools",desc:"View affidavit formats."},
+  {name:"Agreement Format",category:"Document Tools",desc:"View agreement formats."},
+  {name:"Bank Application",category:"Document Tools",desc:"Prepare bank applications."},
 
-const pages = ["home","login","register","dashboard","profile","tools","toolArea"];
+  {name:"JPG to PDF",category:"Converters",desc:"Convert images into PDF."},
+  {name:"PDF to JPG",category:"Converters",desc:"Convert PDF pages into images."},
+  {name:"Word to PDF",category:"Converters",desc:"Convert Word documents to PDF."},
+  {name:"Image Converter",category:"Converters",desc:"Convert image formats."},
 
-let currentUser = null;
+  {name:"Age Calculator",category:"Calculators",desc:"Calculate age using date of birth."},
+  {name:"Percentage Calculator",category:"Calculators",desc:"Calculate percentages."},
+  {name:"GST Calculator",category:"Calculators",desc:"Calculate GST amounts."},
+  {name:"Loan EMI Calculator",category:"Calculators",desc:"Calculate monthly EMI."},
+  {name:"CGPA Calculator",category:"Calculators",desc:"Calculate CGPA."},
+  {name:"Date Calculator",category:"Calculators",desc:"Calculate date difference."},
+  {name:"Gold & Silver Calculator",category:"Calculators",desc:"Calculate value using weight and rate."},
 
-function showPage(page) {
-  pages.forEach(id => {
-    document.getElementById(id).classList.add("hidden");
-  });
+  {name:"Image Resizer",category:"Utilities",desc:"Resize an image."},
+  {name:"Image Compressor",category:"Utilities",desc:"Compress an image."},
+  {name:"Image Cropper",category:"Utilities",desc:"Crop an image."},
+  {name:"Passport Photo Maker",category:"Utilities",desc:"Prepare passport photo layouts."},
+  {name:"Signature Resizer",category:"Utilities",desc:"Resize a signature image."},
+  {name:"Thumb Resizer",category:"Utilities",desc:"Resize a thumb image."},
+  {name:"Typing Test",category:"Utilities",desc:"Practice typing speed."},
+  {name:"Word Counter",category:"Utilities",desc:"Count words and characters."},
+  {name:"QR Code Generator",category:"Utilities",desc:"QR generator tool."},
 
-  document.getElementById(page).classList.remove("hidden");
+  {name:"Admit Card Manager",category:"CSC VLE Tools",desc:"Admit card management tool."},
+  {name:"Question Paper Maker",category:"CSC VLE Tools",desc:"Prepare question papers."},
+  {name:"Student ID Card Maker",category:"CSC VLE Tools",desc:"Create student ID cards."},
+  {name:"CSC Stamp Maker",category:"CSC VLE Tools",desc:"CSC stamp design tool."},
+  {name:"CSC Rate List Maker",category:"CSC VLE Tools",desc:"Prepare service rate lists."},
+  {name:"Mobile Cam Scanner",category:"CSC VLE Tools",desc:"Document scanning tool."},
 
-  if(page === "dashboard") {
-    if(!currentUser) return showPage("login");
-    document.getElementById("welcomeUser").textContent =
-      "स्वागत है, " + currentUser.firstName;
-  }
-
-  if(page === "profile") {
-    if(!currentUser) return showPage("login");
-    document.getElementById("profileDetails").innerHTML =
-      "<p><b>नाम:</b> " +
-      escapeHTML(currentUser.firstName) + " " +
-      escapeHTML(currentUser.lastName) +
-      "</p><p><b>User Type:</b> " +
-      escapeHTML(currentUser.userType) + "</p>";
-  }
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
-  })[char]);
-}
-
-function showMessage(id,message,type) {
-  const box = document.getElementById(id);
-  box.className = "message " + type;
-  box.textContent = message;
-}
-
-async function checkLogin() {
-  try {
-    const response = await fetch("/api/me", {
-      credentials:"same-origin"
-    });
-    if(!response.ok) return;
-    const data = await response.json();
-    currentUser = data.user || null;
-  } catch(error) {
-    console.error("Session check error:",error);
-  }
-}
-
-document.getElementById("loginForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  const button = document.getElementById("loginButton");
-  button.disabled = true;
-  button.textContent = "Loading...";
-
-  try {
-    const response = await fetch("/api/login", {
-      method:"POST",
-      credentials:"same-origin",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        identifier:document.getElementById("loginIdentifier").value.trim(),
-        password:document.getElementById("loginPassword").value
-      })
-    });
-
-    const data = await response.json();
-
-    if(!response.ok || !data.ok) {
-      showMessage("loginMessage",data.message || "Login असफल हुआ।","error");
-      return;
-    }
-
-    currentUser = data.user;
-    showMessage("loginMessage","Login सफल हुआ!","success");
-    showPage("dashboard");
-
-  } catch(error) {
-    console.error("Login error:",error);
-    showMessage("loginMessage","Server से संपर्क नहीं हो पाया। दोबारा कोशिश करें।","error");
-  } finally {
-    button.disabled = false;
-    button.textContent = "Login करें";
-  }
-});
-
-document.getElementById("registerForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  const password = document.getElementById("registerPassword").value;
-  const confirmPassword = document.getElementById("confirmPassword").value;
-
-  if(password !== confirmPassword) {
-    showMessage("registerMessage","दोनों Password एक जैसे नहीं हैं।","error");
-    return;
-  }
-
-  const button = document.getElementById("registerButton");
-  button.disabled = true;
-  button.textContent = "Register हो रहा है...";
-
-  try {
-    const response = await fetch("/api/register", {
-      method:"POST",
-      credentials:"same-origin",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        firstName:document.getElementById("firstName").value.trim(),
-        lastName:document.getElementById("lastName").value.trim(),
-        mobile:document.getElementById("mobile").value.trim(),
-        shopName:document.getElementById("shopName").value.trim(),
-        email:document.getElementById("email").value.trim(),
-        userType:document.getElementById("userType").value,
-        password:password,
-        confirmPassword:confirmPassword
-      })
-    });
-
-    const data = await response.json();
-
-    if(!response.ok || !data.ok) {
-      showMessage("registerMessage",data.message || "Registration असफल हुआ।","error");
-      return;
-    }
-
-    showMessage("registerMessage","Registration सफल! अब Login करें।","success");
-    document.getElementById("registerForm").reset();
-    showPage("login");
-
-  } catch(error) {
-    console.error("Register error:",error);
-    showMessage("registerMessage","Server से संपर्क नहीं हो पाया।","error");
-  } finally {
-    button.disabled = false;
-    button.textContent = "Register करें";
-  }
-});
-
-async function logout() {
-  try {
-    await fetch("/api/logout", {
-      method:"POST",
-      credentials:"same-origin"
-    });
-  } catch(error) {
-    console.error("Logout error:",error);
-  }
-
-  currentUser = null;
-  showPage("home");
-}
-
-const categories = [
-  "PDF Tools",
-  "Photo Tools",
-  "ID Card Tools",
-  "Typing Tools",
-  "Calculator Tools",
-  "Cyber Cafe Tools",
-  "Print Tools",
-  "Forms Tools"
+  {name:"AI Passport Photo Maker",category:"Smart AI Tools",desc:"AI photo tool idea."},
+  {name:"AI Biodata Maker",category:"Smart AI Tools",desc:"AI biodata tool idea."},
+  {name:"AI Invitation Maker",category:"Smart AI Tools",desc:"AI invitation tool idea."},
+  {name:"AI Poster Maker",category:"Smart AI Tools",desc:"AI poster tool idea."}
 ];
 
-document.getElementById("toolCategories").innerHTML =
-  categories.map(name =>
-    `<div class="tile" onclick="openCategory('${name}')">${escapeHTML(name)}</div>`
-  ).join("");
+let selectedCategory = "All Tools";
 
-function openCategory(name) {
-  document.getElementById("toolTitle").textContent = name;
-  document.getElementById("toolContent").textContent =
-    name + " के टूल अगले भाग में जोड़े जाएँगे।";
-  showPage("toolArea");
+function renderTools() {
+  const grid = document.getElementById("toolGrid");
+  const search = document.getElementById("searchInput").value.toLowerCase();
+
+  grid.innerHTML = "";
+
+  const filtered = tools.filter(tool => {
+    const categoryMatch =
+      selectedCategory === "All Tools" ||
+      tool.category === selectedCategory;
+
+    const searchMatch =
+      tool.name.toLowerCase().includes(search) ||
+      tool.desc.toLowerCase().includes(search);
+
+    return categoryMatch && searchMatch;
+  });
+
+  filtered.forEach(tool => {
+    const card = document.createElement("div");
+    card.style.cssText =
+      "border:1px solid #ddd;border-radius:10px;padding:15px;margin-bottom:12px;background:#fff";
+
+    const heading = document.createElement("h3");
+    heading.textContent = tool.name;
+
+    const description = document.createElement("p");
+    description.textContent = tool.desc;
+
+    const category = document.createElement("p");
+    category.textContent = tool.category;
+    category.style.color = "#A9153D";
+
+    const button = document.createElement("button");
+    button.className = "btn";
+    button.textContent = "Open Tool";
+    button.onclick = () => openTool(tool.name);
+
+    card.append(heading, description, category, button);
+    grid.appendChild(card);
+  });
+
+  if (filtered.length === 0) {
+    grid.textContent = "No tools found.";
+  }
 }
 
-checkLogin().then(() => {
-  if(currentUser) showPage("dashboard");
-  else showPage("home");
-});
-const toolList = {
-  "PDF Tools": [
-    "Merge PDF","Split PDF","Image to PDF","PDF Viewer",
-    "PDF to JPG","Rotate PDF","Add Watermark","Add Page Number"
-  ],
-  "Photo Tools": [
-    "Photo Resize","Photo Compress","Photo Crop",
-    "Photo Format Converter","Passport Photo"
-  ],
-  "ID Card Tools": [
-    "ID Card Print Layout","ID Photo Resize"
-  ],
-  "Typing Tools": [
-    "English Typing","Word Counter","Typing Practice"
-  ],
-  "Calculator Tools": [
-    "Age Calculator","GST Calculator","Percentage Calculator",
-    "EMI Calculator","Date Calculator"
-  ],
-  "Cyber Cafe Tools": [
-    "Receipt Generator","Token Generator","Daily Income Report"
-  ],
-  "Print Tools": [
-    "Document Print","Photo Print","Multiple Page Print"
-  ],
-  "Forms Tools": [
-    "Document Checklist","Online Form Assistance"
-  ]
-};
-
-function openCategory(name) {
-  document.getElementById("toolTitle").textContent = name;
-
-  const tools = toolList[name] || [];
-
-  document.getElementById("toolContent").innerHTML =
-    '<div class="grid">' +
-    tools.map(tool =>
-      `<div class="tile" onclick="openTool('${tool}')">${escapeHTML(tool)}</div>`
-    ).join("") +
-    '</div>';
-
-  showPage("toolArea");
+function filterCategory(category) {
+  selectedCategory = category;
+  renderTools();
 }
 
+document.getElementById("searchInput")
+  .addEventListener("input", renderTools);
+
+renderTools();
+</script>
+<script>
 function openTool(name) {
-  const area = document.getElementById("toolContent");
-  document.getElementById("toolTitle").textContent = name;
+  const grid = document.getElementById("toolGrid");
 
-  if(name === "Word Counter") {
-    area.innerHTML = `
-      <textarea id="wordText" placeholder="यहाँ लिखें..." oninput="countWords()"></textarea>
-      <h3 id="wordResult">Words: 0 | Characters: 0</h3>`;
-  }
-  else if(name === "Percentage Calculator") {
-    area.innerHTML = `
-      <label>कुल संख्या</label>
-      <input id="totalNumber" type="number">
-      <label>प्रतिशत</label>
-      <input id="percentNumber" type="number">
-      <button onclick="calculatePercentage()">Calculate</button>
-      <h3 id="calcResult"></h3>`;
-  }
-  else if(name === "GST Calculator") {
-    area.innerHTML = `
-      <label>राशि</label>
-      <input id="gstAmount" type="number">
-      <label>GST प्रतिशत</label>
-      <input id="gstRate" type="number" value="18">
-      <button onclick="calculateGST()">Calculate</button>
-      <h3 id="calcResult"></h3>`;
-  }
-  else if(name === "Age Calculator") {
-    area.innerHTML = `
-      <label>जन्म तारीख</label>
-      <input id="birthDate" type="date">
-      <button onclick="calculateAge()">Calculate Age</button>
-      <h3 id="calcResult"></h3>`;
-  }
-  else if(name === "Typing Practice") {
-    area.innerHTML = `
-      <h3>भारत मेरा देश है।</h3>
-      <textarea id="typingInput" placeholder="ऊपर दिया वाक्य टाइप करें"></textarea>
-      <p>अभ्यास जारी रखें!</p>`;
-  }
-  else {
-    area.innerHTML = `
-      <h3>${escapeHTML(name)}</h3>
-      <p>यह टूल अभी तैयार नहीं है। इसे अगले अपडेट में बनाया जाएगा।</p>`;
-  }
+  grid.innerHTML = `
+    <div style="background:white;padding:20px;border-radius:10px">
+      <h2>${name}</h2>
+      <div id="toolArea" style="margin-top:15px"></div>
+      <button class="btn" onclick="renderTools()">Back to Tools</button>
+    </div>
+  `;
 
-  showPage("toolArea");
-}
+  const area = document.getElementById("toolArea");
 
-function countWords() {
-  const text = document.getElementById("wordText").value;
-  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-  document.getElementById("wordResult").textContent =
-    "Words: " + words + " | Characters: " + text.length;
+  if (name === "Percentage Calculator") {
+    area.innerHTML = `
+      <input id="num1" type="number" class="search-box" placeholder="Total Number">
+      <input id="num2" type="number" class="search-box" placeholder="Obtained Number">
+      <button class="btn" onclick="calculatePercentage()">Calculate</button>
+      <p id="result"></p>
+    `;
+  } else if (name === "GST Calculator") {
+    area.innerHTML = `
+      <input id="num1" type="number" class="search-box" placeholder="Amount">
+      <input id="num2" type="number" class="search-box" placeholder="GST Rate (%)">
+      <button class="btn" onclick="calculateGST()">Calculate GST</button>
+      <p id="result"></p>
+    `;
+  } else if (name === "Age Calculator") {
+    area.innerHTML = `
+      <label>Date of Birth</label>
+      <input id="dob" type="date" class="search-box">
+      <button class="btn" onclick="calculateAge()">Calculate Age</button>
+      <p id="result"></p>
+    `;
+  } else if (name === "Loan EMI Calculator") {
+    area.innerHTML = `
+      <input id="num1" type="number" class="search-box" placeholder="Loan Amount">
+      <input id="num2" type="number" class="search-box" placeholder="Annual Interest Rate (%)">
+      <input id="months" type="number" class="search-box" placeholder="Months">
+      <button class="btn" onclick="calculateEMI()">Calculate EMI</button>
+      <p id="result"></p>
+    `;
+  } else if (name === "CGPA Calculator") {
+    area.innerHTML = `
+      <input id="num1" type="number" step="0.01" class="search-box" placeholder="Total Grade Points">
+      <input id="num2" type="number" class="search-box" placeholder="Number of Subjects">
+      <button class="btn" onclick="calculateCGPA()">Calculate CGPA</button>
+      <p id="result"></p>
+    `;
+  } else if (name === "Word Counter") {
+    area.innerHTML = `
+      <textarea id="wordText" class="search-box" rows="6" placeholder="Type or paste text"></textarea>
+      <button class="btn" onclick="countWords()">Count Words</button>
+      <p id="result"></p>
+    `;
+  } else {
+    area.innerHTML = `
+      <p>This tool is listed and planned. Its full functionality is not available yet.</p>
+    `;
+  }
 }
 
 function calculatePercentage() {
-  const total = Number(document.getElementById("totalNumber").value);
-  const percent = Number(document.getElementById("percentNumber").value);
+  const total = Number(document.getElementById("num1").value);
+  const obtained = Number(document.getElementById("num2").value);
+  const result = document.getElementById("result");
 
-  if(!Number.isFinite(total) || !Number.isFinite(percent) ||
-     document.getElementById("totalNumber").value === "" ||
-     document.getElementById("percentNumber").value === "") {
-    return document.getElementById("calcResult").textContent =
-      "सही संख्या भरें।";
+  if (total <= 0 || obtained < 0 || obtained > total) {
+    result.textContent = "Please enter valid numbers.";
+    return;
   }
 
-  document.getElementById("calcResult").textContent =
-    "उत्तर: " + (total * percent / 100);
+  result.textContent = "Percentage: " +
+    ((obtained / total) * 100).toFixed(2) + "%";
 }
 
 function calculateGST() {
-  const amount = Number(document.getElementById("gstAmount").value);
-  const rate = Number(document.getElementById("gstRate").value);
+  const amount = Number(document.getElementById("num1").value);
+  const rate = Number(document.getElementById("num2").value);
+  const result = document.getElementById("result");
 
-  if(document.getElementById("gstAmount").value === "" ||
-     !Number.isFinite(amount) || !Number.isFinite(rate) ||
-     amount < 0 || rate < 0) {
-    return document.getElementById("calcResult").textContent =
-      "सही राशि और GST प्रतिशत भरें।";
+  if (amount < 0 || rate < 0) {
+    result.textContent = "Please enter valid numbers.";
+    return;
   }
 
   const gst = amount * rate / 100;
-  document.getElementById("calcResult").textContent =
+  result.textContent =
     "GST: ₹" + gst.toFixed(2) +
-    " | कुल राशि: ₹" + (amount + gst).toFixed(2);
+    " | Total: ₹" + (amount + gst).toFixed(2);
 }
 
 function calculateAge() {
-  const value = document.getElementById("birthDate").value;
-  const result = document.getElementById("calcResult");
+  const dob = new Date(document.getElementById("dob").value);
+  const result = document.getElementById("result");
 
-  if(!value) {
-    result.textContent = "जन्म तारीख चुनें।";
+  if (!document.getElementById("dob").value || isNaN(dob)) {
+    result.textContent = "Please select date of birth.";
     return;
   }
 
-  const birth = new Date(value + "T00:00:00");
   const today = new Date();
 
-  if(birth > today) {
-    result.textContent = "भविष्य की तारीख सही नहीं है।";
+  if (dob > today) {
+    result.textContent = "Date of birth cannot be in the future.";
     return;
   }
 
-  let years = today.getFullYear() - birth.getFullYear();
-  let months = today.getMonth() - birth.getMonth();
+  let years = today.getFullYear() - dob.getFullYear();
+  let months = today.getMonth() - dob.getMonth();
+  let days = today.getDate() - dob.getDate();
 
-  if(today.getDate() < birth.getDate()) months--;
-  if(months < 0) {
+  if (days < 0) {
+    months--;
+    days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+  }
+
+  if (months < 0) {
     years--;
     months += 12;
   }
 
-  result.textContent = "उम्र: " + years + " साल और " + months + " महीने";
+  result.textContent =
+    "Age: " + years + " Years, " + months +
+    " Months, " + days + " Days";
+}
+
+function calculateEMI() {
+  const principal = Number(document.getElementById("num1").value);
+  const annualRate = Number(document.getElementById("num2").value);
+  const months = Number(document.getElementById("months").value);
+  const result = document.getElementById("result");
+
+  if (principal <= 0 || annualRate < 0 || months <= 0) {
+    result.textContent = "Please enter valid values.";
+    return;
+  }
+
+  const r = annualRate / 1200;
+  const emi = r === 0
+    ? principal / months
+    : principal * r * Math.pow(1 + r, months) /
+      (Math.pow(1 + r, months) - 1);
+
+  result.textContent = "Monthly EMI: ₹" + emi.toFixed(2);
+}
+
+function calculateCGPA() {
+  const points = Number(document.getElementById("num1").value);
+  const subjects = Number(document.getElementById("num2").value);
+  const result = document.getElementById("result");
+
+  if (points < 0 || subjects <= 0) {
+    result.textContent = "Please enter valid values.";
+    return;
+  }
+
+  result.textContent = "Average Grade Points: " +
+    (points / subjects).toFixed(2);
+}
+
+function countWords() {
+  const text = document.getElementById("wordText").value.trim();
+  const words = text ? text.split(/\s+/).length : 0;
+  const characters = text.length;
+
+  document.getElementById("result").textContent =
+    "Words: " + words + " | Characters: " + characters;
 }
 </script>
+<script>
+async function loginUser() {
+  const identifier = document.getElementById("loginIdentifier").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const message = document.getElementById("authMessage");
+
+  try {
+    const response = await fetch("/api/login", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      credentials: "same-origin",
+      body: JSON.stringify({identifier, password})
+    });
+
+    const data = await response.json();
+
+    message.textContent = data.ok
+      ? "Login successful!"
+      : (data.message || "Login failed.");
+  } catch (error) {
+    message.textContent = "Server connection error.";
+  }
+}
+
+async function registerUser() {
+  const message = document.getElementById("authMessage");
+
+  const user = {
+    firstName: document.getElementById("firstName").value.trim(),
+    lastName: document.getElementById("lastName").value.trim(),
+    mobile: document.getElementById("mobile").value.trim(),
+    shopName: document.getElementById("shopName").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    userType: document.getElementById("userType").value,
+    password: document.getElementById("registerPassword").value,
+    confirmPassword: document.getElementById("confirmPassword").value
+  };
+
+  if (user.password !== user.confirmPassword) {
+    message.textContent = "Passwords do not match.";
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/register", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      credentials: "same-origin",
+      body: JSON.stringify(user)
+    });
+
+    const data = await response.json();
+
+    message.textContent = data.ok
+      ? "Registration successful! Please login."
+      : (data.message || "Registration failed.");
+  } catch (error) {
+    message.textContent = "Server connection error.";
+  }
+}
+</script>
+
 </body>
 </html>
