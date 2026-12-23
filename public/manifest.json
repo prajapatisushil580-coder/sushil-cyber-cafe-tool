@@ -1,1 +1,19 @@
-
+{
+  "name": "Sushil Cyber Cafe Tool",
+  "short_name": "Sushil Cafe",
+  "description": "All-in-one Cyber Cafe Tools",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#2C2830",
+  "theme_color": "#6B587C",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/sushil-cyber-cafe-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
